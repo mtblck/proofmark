@@ -40,11 +40,13 @@ Rules for filling it in:
 
 1. `<file:line>` <the nit and its fix, in one or two lines.>
 
+<Up to ten; then "and <n> more".>
+
 </details>
 
 <details><summary>✔️ Fixed since the last review (<n>)</summary>
 
-<Re-reviews only: each earlier 🔴 or 🟡 now fixed, one line with `file:line`. Any earlier
+<Re-reviews only, kept from run to run: each earlier 🔴 or 🟡 now fixed, one line with `file:line`. Any earlier
 one that still stands is listed again above, marked "(still open)". Leave out when none.>
 
 </details>
@@ -102,7 +104,7 @@ Leave out when none.>
 The shape of each inline comment, on the changed line the finding is about.
 
 ```markdown
-**🔴 Critical** · <area>
+🔴 **Critical** · <area>
 
 **<The problem, in one sentence.>** <The failure scenario: the input or state, then the
 wrong result.>
@@ -119,5 +121,5 @@ for a size finding the base → head counts.>
 </details>
 ```
 
-Use `**🟡 Warning**` and `**🔵 Nitpick**` the same way. Keep the emoji first: the
+Use `🟡 **Warning**` the same way. Keep the emoji as the very first character: the
 `lessons` skill finds Proofmark's inline comments by it.

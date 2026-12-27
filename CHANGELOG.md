@@ -11,8 +11,9 @@
   what was checked, fixes since the last review, dismissed findings and bugs already in
   touched files into collapsed sections. Empty sections are left out.
 - Later reviews of the same PR edit the existing summary comment instead of posting a new
-  one (falling back to a new one if the edit is refused). The `claude-review` marker is
-  unchanged.
+  one (falling back to a new one if the edit is refused), and the edited summary covers
+  the whole PR: findings from earlier runs carry over until fixed. The `claude-review`
+  marker is unchanged.
 - Nitpicks are no longer posted inline; up to ten are in the summary. Inline comments have
   a set shape: severity and area, problem and scenario, fix, and a collapsed note on how
   the finding was checked.

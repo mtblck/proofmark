@@ -60,12 +60,15 @@ Then go on to step 2.
 If the PR is closed or merged, stop and say so. Make sure `head.sha` and
 `origin/<base>` are present locally (`git fetch origin <base>` and
 `git fetch origin pull/<n>/head` if `git cat-file -e` can't find them).
-- Find the newest comment containing `<!-- claude-review head=<sha> -->`.
+- Find the trusted comment containing `<!-- claude-review head=<sha> -->` that was
+  updated last (`updated_at`), since step 7 edits the summary in place. This is the
+  **earlier summary**: keep its id and body for step 7.
   - Same sha as `head.sha`: stop, this head was already reviewed, unless its summary has
-    a **Not read** line; then review only those files.
+    a **Not read** line; then review only those files. The earlier summary's findings
+    carry over (step 7).
   - Older sha that `git cat-file -e <sha>` finds: this is a **re-review**. Review only
-    `git diff <sha>..<head.sha>`, and check whether the earlier review's 🔴 and 🟡
-    findings are now fixed (the summary lists them; read it before step 7 edits it). Also review, against the merge base, every file the earlier
+    `git diff <sha>..<head.sha>`, and check whether the earlier review's findings are
+    now fixed (the summary lists them; read it before step 7 edits it). Also review, against the merge base, every file the earlier
     summary lists under **Not read**.
   - Otherwise review the whole PR: `git diff origin/<base>...<head.sha>`.
 - **Earlier feedback.** Whenever the PR has earlier Claude inline findings (a re-review, or
@@ -245,7 +248,7 @@ far-fetched, downgrade it rather than keep its severity.
   for new behaviour, an edge case with plausible input, a design problem that will cost
   later, docs the change makes wrong.
 - 🔵 **Nitpick**: optional polish with a concrete benefit. Nitpicks go only in the
-  summary's collapsed Nitpicks section, at most ten, never inline.
+  summary's collapsed Nitpicks section, at most ten (then "and <n> more"), never inline.
 
 Pre-existing bugs get no grade. Keep the five most serious; they go in the summary only.
 In a public run, pre-existing bugs with security or privacy impact have no details to
@@ -254,17 +257,16 @@ privately.
 
 Cap the inline findings at ten, highest severity first. A 🔴 is never cut by the cap;
 a 🟡 cut by it is listed in the summary in full. The verdict: ❌ Changes needed with
-any 🔴, ⚠️ Worth fixing before merge with any 🟡, ✅ Looks good otherwise (never with
-a **Not read** line).
+any 🔴; ⚠️ Worth fixing before merge with any 🟡 or a **Not read** line; ✅ Looks good
+otherwise. The counts are every finding still open, nitpicks included, even those not
+shown.
 An area's checklist has its own grading notes; use them.
 
 ## 6. Print the review
 
-Always print the full review, in the same order as the summary in
-`summary-template.md`: the verdict and counts, the 🔴, 🟡 and 🔵 findings, each with
-`file:line`, the problem, the failure scenario and the fix, then the areas checked and
-skipped, the size of each touched file over a limit, the dismissed findings and the
-pre-existing bugs. Without `--comment`, stop here.
+Always print the full review: every section of `summary-template.md`, in its order,
+with each 🔴, 🟡 and 🔵 finding in full (`file:line`, the problem, the failure scenario
+and the fix). Without `--comment`, stop here.
 
 ## 7. Post (only with `--comment`)
 
@@ -278,12 +280,25 @@ pre-existing bugs. Without `--comment`, stop here.
 2. Find each new inline comment's `html_url` in
    `gh api --paginate repos/<owner>/<repo>/pulls/<n>/comments` (match by path, line and
    body) for the summary's links.
-3. One summary comment, in the shape in `summary-template.md`, written to a file.
-   - If this PR already has a trusted summary carrying the marker (step 1) and the same
-     account wrote it, edit that one in place:
+3. One summary comment, in the shape in `summary-template.md`, written to a file. When
+   there is an earlier summary (step 1), the new one covers the whole PR, not just this
+   run: carry over all of its sections (findings of every severity, pre-existing bugs,
+   Fixed since, Dismissed, Considered and dropped, and every What was checked line,
+   with Checked and Skipped merged with this run's) except what this run changed:
+   - check every carried-over 🔴, 🟡, 🔵 and pre-existing entry against
+     `git diff <sha>..<head.sha>`. Fixed 🔴 and 🟡 move to "Fixed since the last
+     review"; fixed nitpicks and pre-existing bugs are dropped;
+   - a finding dismissed since (step 1) moves to Dismissed, unless its dismissal
+     didn't hold up there;
+   - lines this run re-measured replace the old ones, and **Not read** entries this run
+     read are dropped.
+   Then work out the verdict and counts from the combined set.
+   - Edit the earlier summary in place only when it is that comment from step 1, its
+     body starts with `## ` and ends with the marker, and its author is a bot
+     (`user.type` `Bot`) or the account `gh api user --jq .login` names:
      `gh api -X PATCH repos/<owner>/<repo>/issues/comments/<id> -F body=@<file>`.
      The PR keeps one summary that always shows the latest head, with the new marker.
-   - Otherwise, or if the edit is refused, post a new one:
+   - Otherwise, or if the edit is refused (another bot wrote it), post a new one:
      `gh api repos/<owner>/<repo>/issues/<n>/comments -F body=@<file>`.
 
 Post the summary even when there are no findings, so the PR shows it was reviewed.
