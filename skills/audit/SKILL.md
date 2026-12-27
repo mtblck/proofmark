@@ -88,8 +88,8 @@ one-verifier-per-finding step in the area skills, which costs too much at this s
   Moderate and Minor 🔵.
 - Merge duplicates found by more than one area (keep the clearest, name both areas).
 - Rank by impact on users first, then by cost to the next change, then by effort.
-- Grade each area: **A** nothing to fix, **B** only nits, **C** should-fix findings,
-  **D** one or two blocking findings, **F** three or more, or one that runs through the
+- Grade each area: **A** nothing to fix, **B** only nitpicks, **C** warnings,
+  **D** one or two critical findings, **F** three or more, or one that runs through the
   whole area.
 - With an earlier audit, compare grades, finding counts and measurements. Match findings
   by what they describe, not by line number: fixed, still open, new. If an area's checklist

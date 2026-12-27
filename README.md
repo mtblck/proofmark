@@ -69,10 +69,13 @@ that apply, in parallel:
 | UI and UX | when what a person sees or does changes |
 | Performance | when browser code, dependencies, assets or build config change |
 
-A separate agent verifies every finding, and the rest is graded 🔴 blocking, 🟡 should
-fix or 🔵 nit. The summary names the areas skipped and why, and any file nobody read.
-With `--comment` it posts inline comments plus one summary comment carrying a
-`<!-- claude-review head=<sha> -->` marker, so a re-run reviews only what changed since.
+A separate agent verifies every finding, and the rest is graded 🔴 critical, 🟡 warning
+or 🔵 nitpick. With `--comment` it posts each critical and warning as an inline comment on
+its line, and one summary comment: the verdict and counts first, critical findings open,
+warnings as linked one-liners, and nitpicks, what was checked, dismissed findings and
+bugs already there in collapsed sections. Later pushes edit that same summary instead of
+adding another; its `<!-- claude-review head=<sha> -->` marker makes a re-run review only
+what changed since.
 
 Also in every review:
 
