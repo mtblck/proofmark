@@ -1,0 +1,18 @@
+{
+  "name": "proofmark",
+  "owner": {
+    "name": "mtblck",
+    "url": "https://github.com/mtblck"
+  },
+  "metadata": {
+    "description": "Proofmark: verified, graded pull request reviews and whole-project audits for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "proofmark",
+      "source": "./",
+      "description": "review (picks the areas each PR needs: correctness, code quality and architecture by project type, tests and docs, security, privacy, accessibility, UI and UX, performance; holds file size limits), audit and one audit per area, eval (scores the review on past PRs) and lessons (REVIEW.md rules from dismissed and missed findings), plus a hook that reviews a session's own PR before it is marked ready.",
+      "category": "development"
+    }
+  ]
+}
