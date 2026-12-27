@@ -33,7 +33,8 @@ page by page until a page's last `updated_at` is before the window starts, keepi
 with `merged_at` in the window). For each, the summary comments with
 `<!-- claude-review head=<sha> -->` (`issues/<n>/comments`) and the inline review
 comments (`pulls/<n>/comments`), with reactions and replies. A Claude finding is an
-inline comment that starts with 🔴, 🟡 or 🔵 and was posted by the same account as a
+inline comment that starts with 🔴, 🟡 or 🔵 (Proofmark 3.1.0 and later post
+nitpicks only in the summary, so they have no fixed or dismissed signal) and was posted by the same account as a
 summary comment that passes the `review` skill's trust rule (its step 1: a bot or
 maintainer account).
 
@@ -53,7 +54,8 @@ Find problem PRs in the window exactly as the `eval` skill's "Build or grow the 
 an eval case are built the same way. A problem PR that had a Claude review which didn't
 flag the problem is a **miss**.
 
-For each miss, read the review's summary: did the area run, was the file read (or listed
+For each miss, read the review's summary (from 3.1.0 one summary is edited on each run
+and covers the whole PR): did the area run, was the file read (or listed
 under **Not read**), was something close dropped under "Considered and dropped"?
 
 ## 4. Find the patterns

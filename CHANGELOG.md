@@ -1,5 +1,23 @@
 # Changelog
 
+## [3.1.0] - 2026-12-27
+
+### Changed
+
+- Severities are now named 🔴 Critical, 🟡 Warning and 🔵 Nitpick (were Blocking, Should
+  fix and Nit). The emoji are unchanged.
+- The summary comment leads with the verdict and counts, keeps critical findings open,
+  lists warnings as one-liners that link to their inline comments, and folds nitpicks,
+  what was checked, fixes since the last review, dismissed findings and bugs already in
+  touched files into collapsed sections. Empty sections are left out.
+- Later reviews of the same PR edit the existing summary comment instead of posting a new
+  one (falling back to a new one if the edit is refused), and the edited summary covers
+  the whole PR: findings from earlier runs carry over until fixed. The `claude-review`
+  marker is unchanged.
+- Nitpicks are no longer posted inline; up to ten are in the summary. Inline comments have
+  a set shape: severity and area, problem and scenario, fix, and a collapsed note on how
+  the finding was checked.
+
 ## [3.0.0] - 2026-12-27
 
 ### Changed
@@ -22,4 +40,5 @@
 Earlier history (pr-review 1.0.0 to 2.2.1) is in
 [mtblck/claude-marketplace](https://github.com/mtblck/claude-marketplace/commits/main/plugins/pr-review).
 
+[3.1.0]: https://github.com/mtblck/proofmark/pull/3
 [3.0.0]: https://github.com/mtblck/proofmark/pull/1
