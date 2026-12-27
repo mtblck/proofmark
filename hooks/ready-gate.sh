@@ -12,7 +12,8 @@ field() { jq -r "($1) | select(. != null)" <<< "$input" 2> /dev/null; }
 
 session=$(field .session_id)
 [ -n "$session" ] || exit 0
-dir="${TMPDIR:-/tmp}/proofmark-gate"
+# Same folder as pr-review 2.2.1, so a session with both plugins on shares one record.
+dir="${TMPDIR:-/tmp}/pr-review-gate"
 log="$dir/${session//[^A-Za-z0-9_-]/_}"
 
 # The PR number from a review argument: 42, #42, owner/repo/pull/42 or a URL.
@@ -36,7 +37,7 @@ review_first() {
 (print only, no --comment), fix every 🔴 and 🟡 finding it reports and push, then \
 mark the PR ready again. Never dismiss a review finding with a reaction or reply; \
 that is for the user. Only if the user explicitly said to skip the review for \
-this PR, record that with: echo $1 >> '$log'"
+this PR, record that with: mkdir -p '$dir' && echo $1 >> '$log'"
 }
 
 open_as_draft() {

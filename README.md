@@ -144,7 +144,7 @@ that has the plugin enabled, rather than leaving it to the review Action. It den
 The denial tells Claude to run the review (print only), fix every 🔴 and 🟡 finding,
 push, and mark the PR ready again. A review counts when it starts, through the
 `Skill` tool or a typed `/proofmark:review <n>`; the PR numbers are kept per
-session under `$TMPDIR/proofmark-gate/`, so a new session reviews again. When the
+session under `$TMPDIR/pr-review-gate/` (the folder pr-review used, so both share it), so a new session reviews again. When the
 user says to skip the review for a PR, the denial names the one-line command that
 records it. The hook does nothing in GitHub Actions (`GITHUB_ACTIONS` is set) and
 lets everything through when `jq` is missing.
@@ -203,7 +203,10 @@ already there, which no PR review reports:
 
 Each area has a `checklist.md`, which the `review` skill reads too, so a PR and an
 audit are judged by the same list.
-Dependabot PRs are reviewed by the `dependency-review` plugin instead.
+Dependabot PRs are reviewed by the `dependency-review` plugin instead. It, `repo-setup`
+(the review workflow and CI templates) and `maintenance` (`test-gaps`, `docs-check`, which
+the audit uses when they are on) are in
+[mtblck/claude-marketplace](https://github.com/mtblck/claude-marketplace).
 
 ## Licence
 
