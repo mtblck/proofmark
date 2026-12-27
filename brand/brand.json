@@ -1,0 +1,35 @@
+{
+  "name": "Proofmark",
+  "tagline": "Code review that checks the whole build, not just the diff.",
+  "about": "Proofmark is a Claude Code plugin for pull request review: correctness, architecture, security, privacy, accessibility and UI, chosen per change and checked by verifiers, run in CI or in a session.\n\nThe mark is a P whose bowl is a hallmark punch: a ring struck with one proof-red point, the stamp an assayer leaves on work that has been tested.",
+  "construction": "On a 256 grid: a stem 44 wide and 200 tall, a bowl of radius 72 with a counter of 28 so the ring matches the stem, and a struck point of radius 12 on the bowl's centre. The wordmark's first o is struck the same way.",
+  "website": "mattblack.space/skills/proofmark",
+  "colors": [
+    { "name": "Ink", "hex": "#1c2130", "role": "primary", "usage": "The mark, the wordmark, headings and the brand field." },
+    { "name": "Proof Red", "hex": "#d23f2a", "role": "accent", "usage": "The struck point, and one highlight per layout; never body text." },
+    { "name": "Paper", "hex": "#f6f3ec", "role": "paper", "usage": "Pages, and the mark on Ink." },
+    { "name": "Steel", "hex": "#dfe2e6", "role": "support", "usage": "Panels, rules and code blocks." }
+  ],
+  "type": {
+    "display": { "family": "Rethink Sans", "weight": 600 },
+    "text": { "family": "Rethink Sans", "weight": 400 }
+  },
+  "logos": {
+    "mark": { "file": "mark.svg", "dark": "mark-dark.svg", "black": "mark-black.svg", "minWidth": 16 },
+    "horizontal": { "file": "logo-horizontal.svg", "dark": "logo-horizontal-dark.svg", "black": "logo-horizontal-black.svg", "minWidth": 96 },
+    "stacked": { "file": "logo-stacked.svg", "dark": "logo-stacked-dark.svg", "black": "logo-stacked-black.svg", "minWidth": 64 },
+    "wordmark": { "file": "wordmark.svg", "dark": "wordmark-dark.svg", "black": "wordmark-black.svg", "minWidth": 80 }
+  },
+  "icon": { "file": "mark-dark.svg", "background": "#1c2130", "favicon": "favicon.svg" },
+  "social": { "background": "#f6f3ec", "avatarBackground": "#1c2130" },
+  "templates": { "background": "#1c2130" },
+  "legal": { "owner": "mtblck", "contact": "github.com/mtblck/proofmark", "codeLicense": "MIT" },
+  "direction": {
+    "words": ["precise", "trustworthy", "crafted"],
+    "pairs": { "tone": "serious", "era": "classic", "volume": "quiet", "finish": "engineered" },
+    "references": { "like": [], "avoid": [] },
+    "lives": "web",
+    "weirdness": 3
+  },
+  "exports": "all"
+}
