@@ -1,3 +1,5 @@
+<p align="center"><img src="brand/dist/svg/horizontal.svg" alt="Proofmark" width="360"></p>
+
 # Proofmark
 
 A Claude Code plugin that reviews pull requests and audits whole projects. A proof
@@ -215,3 +217,6 @@ the audit uses when they are on) are in
 
 MIT, see [LICENSE](LICENSE). [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists
 the ideas it draws on.
+
+The Proofmark name and logos, and everything in `brand/`, are not covered by the MIT licence; see
+[`brand/LICENSE`](brand/LICENSE) and [`brand/TRADEMARKS.md`](brand/TRADEMARKS.md).
