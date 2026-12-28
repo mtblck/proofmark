@@ -131,7 +131,7 @@ If the PR is closed or merged, stop and say so. Make sure `head.sha` and
 - With `--coverage` or `--perf`: read `evidence.md`, next to this file, for how to read
   and check those files.
 - Project type: from the base branch, using the table in `../architecture/checklist.md`,
-  for each app or package the PR touches.
+  for each app or package the PR touches. For Godot, `godot.md` next to this file adds to every area.
 - Size table: line counts for the changed source files (in a re-review, those changed
   since the last one) at the merge base
   (`git merge-base origin/<base> <head.sha>`; with `--replay`, `<base.sha>` in place of
@@ -158,15 +158,15 @@ Not every PR needs every area. Choose from what the diff does, not from its titl
 | Code quality and architecture | adds or changes source code, including skills, prompts, hooks and scripts |
 | Security | changes anything except docs, tests, copy or pure styling; always for dependencies, workflows, auth, database rules, input handling and config |
 | Privacy | collects, stores, logs, sends or deletes personal data or user content; adds an SDK, a request to another origin, analytics or an LLM call; or edits the privacy page |
-| Accessibility | changes markup, components, styles, theme tokens or client-side interaction (`.tsx`, `.jsx`, `.html`, `.vue`, `.svelte`, `.astro`, `.css`) |
+| Accessibility | changes markup, components, styles, theme tokens or client-side interaction (`.tsx`, `.jsx`, `.html`, `.vue`, `.svelte`, `.astro`, `.css`); a game's input, menus, HUD or on-screen text |
 | UI and UX | changes what a person sees or does: a screen, flow, control, state, error message or copy; a game scene, menu or input; a CLI's output |
-| Performance | changes code that ships to the browser, runtime dependencies, images or fonts, or build config (Vite, Next.js, TypeScript, Browserslist, PostCSS, Tailwind); per-frame code in a game |
+| Performance | changes code that ships to the browser, runtime dependencies, images or fonts, or build config (Vite, Next.js, TypeScript, Browserslist, PostCSS, Tailwind); a game's per-frame code, shaders, models, textures, import settings or level building |
 
 When it's unclear whether an area applies, run it. A `REVIEW.md` can require an area.
 Record each skipped area with its reason for the summary.
 
 Start one subagent per chosen area at once with the Agent tool, each with its section
-of `areas.md` (next to this file) and the checklist it names. For a PR under about 50
+of `areas.md` (next to this file), the checklist it names and, for a Godot game, `godot.md`. For a PR under about 50
 changed lines, one subagent may take several areas; each is still checked against its
 own list. Each returns findings as `file:line`, what is wrong, a concrete failure
 scenario (input or state, then the wrong result; for structure, what the next change
@@ -212,8 +212,8 @@ separately, as above, not flagged.
 
 ## 4. Verify every finding
 
-Always do this step, however few candidates there are. For each candidate, start
-a fresh subagent that gets the finding, the PR summary and the code, and must confirm or reject it by reading the code itself: does the failure
+Always do this step, however few candidates there are. (With no Agent tool, do steps 3 and
+4 yourself, area by area, and say so on the **Checked** line.) For each candidate, start a fresh subagent that gets the finding, the PR summary and the code, and must confirm or reject it by reading the code itself: does the failure
 scenario actually happen on this code path, from a real caller or input? Is it
 introduced or made worse by this PR? Is a cited rule really in scope for this file? For an
 untested-code finding: is the line really new in this PR, and does no test (Grep the

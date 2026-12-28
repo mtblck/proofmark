@@ -8,6 +8,9 @@ Every reviewer: return real bugs you see in a changed file that the PR didn't ca
 separately, as *pre-existing* with their area (step 3 of the skill), not as findings. In a
 public run, one with security or privacy impact is returned as its area only, no details.
 
+For a Godot game, every reviewer also gets `godot.md` (next to this file): its section there
+adds to the one here, and replaces web-only rules (WCAG markup, bundle sizes, Lighthouse).
+
 ## Correctness
 
 Logic errors, wrong conditions, off-by-one, null or empty input, error paths that

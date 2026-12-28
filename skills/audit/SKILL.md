@@ -25,7 +25,8 @@ Paths below are relative to this skill's base directory.
 
 Read `CLAUDE.md`, `README.md`, `REVIEW.md` and `docs/`. Work out the project type
 with the table in `../architecture/checklist.md` (per app in a monorepo) and read
-its profile in `../architecture/profiles/`. Then choose the areas:
+its profile in `../architecture/profiles/`. For Godot, give each area its section of
+`../review/godot.md` too. Then choose the areas:
 
 | Area | Run it when |
 | --- | --- |
@@ -35,9 +36,9 @@ its profile in `../architecture/profiles/`. Then choose the areas:
 | Docs | always |
 | Dependencies and dead code | always |
 | Privacy | it handles personal data, user content, uploads, analytics, accounts or third-party SDKs |
-| Accessibility | it has a web UI (for Godot, use the player-facing section of its profile) |
+| Accessibility | it has a web UI (for Godot, use `../review/godot.md` and the player-facing section of its profile) |
 | UI and UX | it has any UI a person uses |
-| Performance | it ships code to a browser (for Godot, per-frame work via its profile) |
+| Performance | it ships code to a browser (for Godot, the Performance section of `../review/godot.md`) |
 
 `--only` narrows the list. Say in the report which areas were skipped and why.
 
