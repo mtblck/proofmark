@@ -81,6 +81,9 @@ Print, in this order:
   "being split" note for each fix-first file so PR reviews hold the line while the
   work happens.
 
+In a public repo, or when you can't tell, a finding with security or privacy impact stays in
+the conversation: leave it out of any saved report, ticket or commit, and say so.
+
 Offer to save the report as `docs/architecture-review-<YYYY-MM-DD>.md`, to turn the
 fix-first plans into tickets with the `project-tickets` skill, or to start on the
 first split; do none of these unless asked.

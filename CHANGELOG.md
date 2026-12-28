@@ -21,6 +21,8 @@
   and support. It has short rules for Python and Rust packages.
 - A PR that changes only a package manifest or an API spec now gets the architecture area.
 - An audit checks the packed tarball of a package that is published.
+- In a public repo, the architecture skill and saved audits leave out findings with security
+  or privacy impact from every area, not only the security one.
 
 ## [3.2.0] - 2026-12-28
 

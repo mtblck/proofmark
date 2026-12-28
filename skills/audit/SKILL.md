@@ -136,6 +136,7 @@ fix. Do none of these unless asked. A saved audit is `docs/audits/<YYYY-MM-DD>.j
 }
 ```
 
-In a public repo leave security out entirely, its grade and counts included, along with
-any vulnerable dependency, and say so when offering. The full report can go beside it as
+In a public repo leave security out entirely, its grade and counts included, along with any
+vulnerable dependency and any finding from another area with security or privacy impact,
+and say so when offering. The full report can go beside it as
 `docs/audits/<YYYY-MM-DD>.md`, under the same rule.

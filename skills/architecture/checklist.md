@@ -26,7 +26,7 @@ per app or package: judge each path by the type of the app it lives in.
 | `manifest.json` with `manifest_version` | Browser extension | `profiles/browser-extension.md` |
 | `src-tauri/`, Electron main process | Desktop app (its UI also uses web-app) | `profiles/desktop.md` |
 | React, Vue, Svelte, Next.js, Vite, Astro app; Supabase or another backend | Web app or SaaS | `profiles/web-app.md` |
-| OpenAPI, GraphQL or `.proto` files; route handlers, edge functions or a server that something outside the app calls; an MCP server | API or backend service (often next to web-app) | `profiles/api.md` |
+| OpenAPI, GraphQL or `.proto` files; route handlers, server actions, edge functions or another server; an MCP server | API or backend service (often next to web-app) | `profiles/api.md` |
 | A package with `bin`, `exports` or `main` and no app; a CLI; pyproject or Cargo library | Library, package or CLI | `profiles/library-cli.md` |
 
 `REVIEW.md` can state the type in a `## Project type` section; that wins. When
@@ -103,13 +103,14 @@ How to apply:
 ## Testability
 
 Code that is hard to test is usually hard to change, for the same reason. The finding is
-the design, with the test it blocks named ("the retry rule can't be tested without waiting
-30 seconds"), not that a test is missing: that belongs to the tests area.
+the design, with the test it blocks named ("the quota rule can't be tested without a live
+database"), not that a test is missing: that belongs to the tests area.
 
 - What a function depends on is passed in or replaceable at one seam: the network, database,
-  clock, randomness, file system, environment. `Date.now()`, `fetch` or a client created
-  in the middle of logic is 🟡 when that logic has rules worth testing. A default
-  argument is enough; this doesn't call for a DI framework or an interface per class.
+  clock, randomness, file system, environment. `Date.now()`, `fetch` or a client created in
+  the middle of logic is 🟡 when that logic has rules worth testing and the repo's test tools
+  can't already fake it (fake timers, MSW and the like can). A default argument is enough;
+  this doesn't call for a DI framework or an interface per class.
 - Decisions are separate from effects: work out what to do in a pure function, then do it.
 - Importing a module starts nothing (no connection, timer, listener or required variable).
 - Results can be observed: returned, thrown or emitted, not only logged or kept private.

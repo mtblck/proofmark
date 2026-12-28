@@ -131,7 +131,7 @@ If the PR is closed or merged, stop and say so. Make sure `head.sha` and
 - Project type: from the base branch, using the table in `../architecture/checklist.md`, for
   each app or package touched. For Godot, `godot.md` next to this file adds to every area.
 - Contracts touched (`../architecture/contracts.md`): exports, endpoints, webhooks, CLI flags,
-  tables clients read. Name each one's callers and the last released version, if any.
+  tables clients read. Name each one's callers, and what they have now ("Breaking changes").
 - Size table: line counts for the changed source files (in a re-review, those changed
   since the last one) at the merge base
   (`git merge-base origin/<base> <head.sha>`; with `--replay`, `<base.sha>` in place of

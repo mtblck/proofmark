@@ -20,15 +20,17 @@ breaking changes, deprecation and contract tests.
 - **Dependencies are few.** Each is one your users install, audit and patch too.
   Frameworks the caller already has (React, a bundler) are peer dependencies with the
   widest range that is tested, and also dev dependencies. A runtime import that is only in
-  `devDependencies` is 🔴: it works here and fails when installed.
+  `devDependencies` is 🔴 when the built output still imports it: it works here and fails
+  when installed. A build that bundles it is fine, with its licence (check the build config).
 - **Types ship** and match the runtime. No `any` in the public types, no reference to a
   package the user won't have installed.
 
 ## npm packages
 
 - **`exports` lists every public entry point**, with `types` first and `default` last in
-  each. Every path in it, and in `main`, `types`, `bin` and install scripts,
-  exists in the packed tarball: 🔴 when one doesn't. `bin` files start with a `#!/usr/bin/env node` line.
+  each. Every path in it, and in `main`, `types`, `bin` and install scripts, exists in the
+  packed tarball: 🔴 when one doesn't. pnpm and Yarn apply overrides from `publishConfig`
+  when packing, so read those first. `bin` files start with a `#!/usr/bin/env node` line.
 - **One module format.** ESM alone is a good default for a new package: every maintained
   Node version can `require()` it, as long as nothing in it uses top-level `await`. Shipping
   both is fine when users need it, but each format then needs its own types
@@ -42,8 +44,9 @@ breaking changes, deprecation and contract tests.
 - **Metadata is right:** `name`, `description`, `license` and a `repository.url` that
   matches the real repo (trusted publishing fails without it); `directory` in a monorepo.
 - **No install scripts.** npm 12 doesn't run a dependency's `postinstall` by default, so a
-  package that needs one is broken for many users. A new one is 🟡 with its reason, 🔴
-  without. Building in `prepack` or in CI is fine: it doesn't run for users.
+  package that needs one is broken for many users. A new one is 🟡 when the PR or a comment
+  gives the reason, 🔴 when nothing does. Building in `prepack` or in CI is fine: it doesn't
+  run for users.
 - **Private packages:** one that is never published has `"private": true`. One on a private
   registry has a scope you own and `publishConfig` with its registry and
   `access: restricted`: 🔴 when a private package could be published publicly by a plain

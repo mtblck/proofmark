@@ -2,7 +2,7 @@
 
 Read with `checklist.md` when the change or the repo has a contract, then the matching
 profile: `profiles/api.md` for an API, `profiles/library-cli.md` for a package or CLI. A
-contract is anything code outside this module's own deploy relies on: a package's exports
+contract is anything that code outside the module or app relies on: a package's exports
 and types, an HTTP, GraphQL, gRPC or RPC endpoint, a webhook or queue message, a CLI's
 flags and `--json` output, an MCP tool's schema, a database table that clients read
 directly (Supabase, Firestore).
@@ -15,19 +15,22 @@ you assumed. A repo can state it in `REVIEW.md` or `CLAUDE.md`; that wins.
 | Audience | Examples | A breaking change needs |
 | --- | --- | --- |
 | **Public** | an npm, PyPI or crates package, a documented API, webhooks to customers | a new major or API version, a changelog entry with the migration, and a deprecation period first |
-| **Private, deployed apart** | a mobile app, browser extension or other service calling your API; an internal package installed by other repos; a table the browser reads | old and new working side by side until every caller has moved |
-| **Private, shipped together** | a workspace package, a route only this app's own frontend calls | every caller updated in the same PR |
+| **Private, deployed apart** | a mobile app, browser extension or other service calling your API; an internal package installed by other repos; a table one of those reads | old and new working side by side until every caller has moved |
+| **Private, shipped together** | a workspace package, a route, server action or table only this app's own web frontend uses | every caller updated in the same PR |
 
-- A web app's frontend and backend are deployed together but don't change together: a tab
-  opened before the deploy still calls the old shape. Renaming or removing a field, route
-  or server action needs to survive that, or fail with a prompt to reload.
+- A tab opened before a deploy still calls the old shape, whether that is a route, a server
+  action or a table. When the browser is the only caller, updating it in the same PR is
+  enough, unless the old call would lose or corrupt data, or repeat a payment: that is 🟡.
+  Skew protection or an existing reload prompt settles it.
 - "Private" is about who may call it, not how safe it is. Private endpoints get the same
   auth and validation as public ones (security checklist, "APIs and webhooks").
 
 ## Breaking changes
 
-Compare with what callers have now: the last release or the deployed version, not only the
-merge base. Changing something that was never released breaks nobody.
+Compare with what callers have now. For a package that is the last release before the PR: its
+tag, else the version in `CHANGELOG.md` (`gh api repos/<owner>/<repo>/tags`; in a replay, only
+one reachable from the base). For a deployed API, or when no release can be found, it is the
+merge base; say which you used. Changing something that was never released breaks nobody.
 
 Breaking:
 - Removing or renaming an export, subpath, route, field, flag, enum value, event or tool.
@@ -43,12 +46,15 @@ Breaking:
 Not breaking: a new optional input, a new output field (when the contract says to ignore
 unknown ones), a new export or endpoint, a fix that restores documented behaviour.
 
-- 🔴 A breaking change to a public contract, or to a private one deployed apart, with no
-  new version, no marker the release tooling reads and no period where both work. A
-  marker is a major changeset, `feat!:` or `BREAKING CHANGE:`, or an entry under
-  Unreleased: the version number itself may be bumped later, by the release PR.
-- 🔴 A caller in the same repo still using the old shape. Grep for callers, tests and docs.
-- Before 1.0, a breaking change goes in a minor version, and still gets a changelog line.
+- 🔴 **Public:** a breaking change with neither a new major version nor a marker for one that
+  the release process reads (a major changeset, `feat!:`, `BREAKING CHANGE:`, a line under
+  Unreleased). The number itself may be bumped later, by the release PR. Before 1.0 a minor
+  version or changeset is enough, with a changelog line. No deprecation first is 🟡.
+- 🔴 **Private, deployed apart:** old and new don't both work until the callers have moved. A
+  marker or version number doesn't help an app that is already installed. An internal
+  package is the exception: its callers choose when to upgrade, so treat it as public.
+- 🔴 **Any audience:** code in the same repo still uses the old shape. Grep for callers and
+  tests. Docs and examples that still show it are 🟡.
 - Name the caller and what it gets in the finding ("`GET /v1/orders` returned `total` as a
   number; a client doing arithmetic now concatenates strings").
 
@@ -73,7 +79,8 @@ a closer look at its shape:
   three booleans that conflict), and functions with several options take an object, so
   adding one later isn't breaking.
 - It returns what the caller needs, not the internal row, class or third-party type behind
-  it. Exposing a dependency's type makes that dependency's major version yours.
+  it. Exposing a dependency's type makes that dependency's major version yours, in a new
+  export of an old package too.
 - The README or reference shows a working example, its errors, and what is supported
   (runtimes, versions, stability). An example that doesn't run is 🟡.
 - There is one source of truth: types, validators, docs, clients and the spec are generated

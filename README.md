@@ -214,11 +214,13 @@ already there, which no PR review reports:
   `maintenance` plugin's `test-gaps` and `docs-check` when it is on. In a public repo,
   security findings stay in the conversation and are never saved.
 - `/proofmark:architecture`: code quality and architecture. Measures file sizes, growth
-  and churn, maps dependencies, applies the project-type rules, and gives each oversized
-  file a split plan as a series of small PRs.
-- `/proofmark:security`: maps the attack surface and trust boundaries, then checks
-  access control, APIs and webhooks, Supabase/Firebase rules, secrets, injection, headers
-  and CSP, abuse limits, CI workflows, package publishing and dependencies; verified, graded Critical to Low.
+  and churn, maps dependencies, applies the project-type rules, checks the contract that
+  callers of an API or a package rely on, and gives each oversized file a split plan as a
+  series of small PRs.
+- `/proofmark:security`: maps the attack surface and trust boundaries, then checks access
+  control, APIs and webhooks, Supabase/Firebase rules, secrets, injection, headers and CSP,
+  abuse limits, CI workflows, package publishing and dependencies; verified, graded Critical
+  to Low.
 - `/proofmark:privacy`: maps what data is collected, where it goes and how long it stays,
   then checks it against the privacy page and store listings.
 - `/proofmark:accessibility`: WCAG 2.2 AA. A code pass, then a real-browser pass
