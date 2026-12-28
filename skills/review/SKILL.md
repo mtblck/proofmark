@@ -153,7 +153,7 @@ Not every PR needs every area. Choose from what the diff does, not from its titl
 
 | Area | Run it when the PR |
 | --- | --- |
-| Correctness | always |
+| Correctness | always; in a Godot game also start a separate **rendering and sound** reviewer (its section of `godot.md`, reported under Correctness) when a shader, material, model, light, sound or how one is played changes |
 | Tests, docs and repo rules | always |
 | Code quality and architecture | adds or changes source code, including skills, prompts, hooks and scripts |
 | Security | changes anything except docs, tests, copy or pure styling; always for dependencies, workflows, auth, database rules, input handling and config |

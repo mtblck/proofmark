@@ -44,8 +44,9 @@ level, height, scene or state), and would any test notice if it were wrong?
 - A signal connected each time something opens is connected once or disconnected. A
   `queue_free()`d node still exists until the end of the frame: code that counts
   children or looks one up straight after sees it.
-- A `Resource`, material, or Dictionary/Array from a `const` or a loaded file is shared.
-  Changing it for one enemy changes them all, unless it is duplicated first.
+- A `Resource`, material, or Dictionary/Array from a `static var` or loaded data is shared:
+  changing it for one enemy changes them all, unless it is duplicated first. One from a
+  `const` is read-only, so changing it is an error.
 
 **Space, time and state**
 - When a sound, animation or effect changes length, strength or name, check **every** place
@@ -60,8 +61,8 @@ level, height, scene or state), and would any test notice if it were wrong?
 - With physics interpolation on: things move in `_physics_process`, tweens and animations
   that move them run on the physics tick, a teleport or spawn calls
   `reset_physics_interpolation()`, and a camera moved in `_process` follows
-  `get_global_transform_interpolated()`. Anything else moved in `_process` (a sky, a marker
-  on a bone) turns its own interpolation off. Otherwise things shake or streak.
+  `get_global_transform_interpolated()`. That camera and anything else moved in `_process`
+  (a sky, a marker on a bone) turns its own interpolation off. Otherwise things shake or streak.
 - Taking control away (a fight, a cutscene, a menu, a pause) covers everything: input,
   velocity, the animation that is playing, looping sounds, enemies, timers. And giving it
   back restores each one, on every way out: win, lose, flee, cancel, scene change.
@@ -123,9 +124,9 @@ part of correctness.
   the moment to capture. For sound, the levels can be checked in code; how it sounds is a
   person's call, so say so instead of guessing.
 - List which existing tests cover the changed systems. If the PR says which it ran, one it
-  should have run and didn't is 🟡. This applies most to shared code: a change for one
-  level is run in every level that uses it. If the PR lists none, say so in the summary.
-  Give one gap one finding, even when a test and a picture are both missing.
+  should have run and didn't is 🟡, and so is naming none, also when `REVIEW.md` asks for the
+  list. This applies most to shared code: a change for one
+  level is run in every level that uses it. Give one gap one finding, even when a test and a picture are both missing.
 - Check what the test players switch off (sound muted, effects or waits skipped): a pass
   says nothing about those.
 - A change to levels, damage, health or who appears where: the balance test, if there is
@@ -136,13 +137,14 @@ part of correctness.
 
 ## Security and privacy
 
-This list replaces the web checklists, unless the game has a server, accounts or a web
-page. The attack surface is small, so don't invent one.
+Skip the checklists' web, database and browser sections unless the game has a server,
+accounts or a web page. Secrets, CI, dependencies and "Don't report" still apply. The
+attack surface is small, so don't invent one.
 
 - Saves, mods and downloads are untrusted files. `load()` or `ResourceLoader` on a `.tres`,
-  `.res` or `.tscn` from `user://` can run scripts inside it: use JSON, `ConfigFile` or
-  `store_var` without objects. `bytes_to_var_with_objects`, `get_var(true)`, `str_to_var`,
-  `Expression` and `OS.execute` on such data are 🔴 when a player could get the file from
+  `.res` or `.tscn` from `user://` can run scripts inside it: use JSON, or
+  `store_var` and `get_var` without objects. `bytes_to_var_with_objects`, `get_var(true)`, `str_to_var`,
+  `ConfigFile` (it can load resources too; fine for the player's own settings), `Expression` and `OS.execute` on such data are 🔴 when a player could get the file from
   someone else.
 - No API keys or signing passwords in scripts, `export_presets.cfg` or asset scripts: an
   exported game can be unpacked. `.godot/export_credentials.cfg` is never committed.
@@ -188,8 +190,9 @@ thresholds in `../performance/checklist.md` don't apply. Use the repo's budget i
   meshes, string building, `queue_redraw()` with nothing changed, a ray cast or path query
   per creature. Estimate how many times it runs: ten things once a frame rarely matter.
 - **Hitches**: `load()` of something big, building a level or mesh, or the first use of a
-  shader during play, not while a level is loading. Preload, thread it (`ResourceLoader.load_threaded_request`), or do
-  it behind a fade.
+  shader during play, not while a level is loading. Preload or thread big loads
+  (`ResourceLoader.load_threaded_request`). That doesn't help a shader in Compatibility:
+  draw it for a frame behind the loading screen or a fade.
 - **Drawing**: many copies of one mesh as separate nodes (use `MultiMesh`), a new material
   per copy, overlapping transparent layers, many shadow-casting lights, `SubViewport`s
   that update when nobody sees them, extra passes (an outline doubles the triangles).

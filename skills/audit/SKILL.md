@@ -26,7 +26,7 @@ Paths below are relative to this skill's base directory.
 Read `CLAUDE.md`, `README.md`, `REVIEW.md` and `docs/`. Work out the project type
 with the table in `../architecture/checklist.md` (per app in a monorepo) and read
 its profile in `../architecture/profiles/`. For Godot, give each area its section of
-`../review/godot.md` too. Then choose the areas:
+`../review/godot.md` too, with Rendering and sound going to architecture. Then choose the areas:
 
 | Area | Run it when |
 | --- | --- |
