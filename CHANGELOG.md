@@ -1,5 +1,21 @@
 # Changelog
 
+## [3.2.0] - 2026-12-28
+
+### Added
+
+- Godot games get their own checks in every review area (`skills/review/godot.md`): node
+  lifetime, fixed heights and facing, physics interpolation, control handed over and back,
+  traps and skipped gates, renderer limits, shaders and 3D sound, scene and `.import` files,
+  exports, saves, gamepad and focus, and frame time in place of bundle size. A headless
+  pass no longer counts as proof of a visible change.
+
+### Changed
+
+- The accessibility area runs for a game's input, menus and HUD, and the performance area
+  for its shaders, models, textures and level building.
+- The Godot profile accepts levels built in code, and counts test players as tests.
+
 ## [3.1.0] - 2026-12-27
 
 ### Changed
@@ -40,5 +56,6 @@
 Earlier history (pr-review 1.0.0 to 2.2.1) is in
 [mtblck/claude-marketplace](https://github.com/mtblck/claude-marketplace/commits/main/plugins/pr-review).
 
+[3.2.0]: https://github.com/mtblck/proofmark/pull/5
 [3.1.0]: https://github.com/mtblck/proofmark/pull/3
 [3.0.0]: https://github.com/mtblck/proofmark/pull/1

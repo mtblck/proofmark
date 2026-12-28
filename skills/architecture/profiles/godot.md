@@ -1,7 +1,8 @@
 # Profile: Godot game
 
 Godot 4 with GDScript (C# where the repo uses it). Read with the general rules in
-`../checklist.md`.
+`../checklist.md`. This is about structure; what breaks at runtime, by review area, is in
+`../../review/godot.md`.
 
 ## Scenes and nodes
 
@@ -21,6 +22,11 @@ Godot 4 with GDScript (C# where the repo uses it). Read with the general rules i
 - **Data in resources.** Item stats, enemy tuning, levels and dialogue are custom
   `Resource` (`.tres`) types or data files with `@export`ed fields, not constants
   hard-coded in scripts. Designers tune them in the inspector.
+
+- **Worlds built in code** (a level made by scripts from a data file, scenes that are only a
+  root and a script) are a valid choice, not a finding. Then the same rules apply to the
+  scripts: layout numbers live in the data file, the builder is separate from the rules
+  of play, and each level still runs on its own.
 
 ## Scripts
 
@@ -45,6 +51,8 @@ Godot 4 with GDScript (C# where the repo uses it). Read with the general rules i
   re-saving, broken `ExtResource` paths, absolute paths).
 - Export presets don't include secrets; debug-only code is behind
   `OS.is_debug_build()`.
+- Test players (bots) and picture-taking scripts count as tests: exempt from the size
+  limits, but they live in their own files and game code doesn't depend on them.
 - Assets follow the repo's folder convention (by feature or by type, but one).
 
 ## Player-facing

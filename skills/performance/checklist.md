@@ -1,5 +1,7 @@
 # Performance checklist
 
+For web apps. A Godot game uses the Performance section of `../review/godot.md` instead.
+
 Shared by the `performance` audit and the `review` skill's performance angle. The
 apps are Vite/React and Next.js on Vercel; the numbers come from `perf.yml` (the
 `repo-setup` template) when the repo has it. Measurements are a local production

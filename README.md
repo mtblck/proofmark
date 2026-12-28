@@ -69,9 +69,9 @@ that apply, in parallel:
 | Code quality and architecture | when source code changes (skills, hooks and scripts count) |
 | Security | on everything except docs, tests, copy and pure styling |
 | Privacy | when personal data, user content, third parties, analytics or LLM calls are involved |
-| Accessibility | when UI markup, components or styles change |
+| Accessibility | when UI markup, components or styles change, or a game's input, menus or HUD |
 | UI and UX | when what a person sees or does changes |
-| Performance | when browser code, dependencies, assets or build config change |
+| Performance | when browser code, dependencies, assets or build config change, or a game's per-frame code, shaders or models |
 
 A separate agent verifies every finding, and the rest is graded 🔴 critical, 🟡 warning
 or 🔵 nitpick. With `--comment` it posts each critical and warning as an inline comment on
@@ -126,6 +126,9 @@ Architecture rules depend on the project type:
 [browser extension](skills/architecture/profiles/browser-extension.md),
 [desktop app](skills/architecture/profiles/desktop.md),
 [library or CLI](skills/architecture/profiles/library-cli.md).
+
+A Godot game also gets [its own checks in every area](skills/review/godot.md): what goes
+wrong on screen, in sound and in play while the tests still pass.
 
 ### Running it
 
