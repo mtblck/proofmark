@@ -1,0 +1,23 @@
+{
+  "name": "proofmark-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "site-kit dev",
+    "build": "eslint . && site-kit build",
+    "fonts": "site-kit fonts",
+    "verify": "site-kit verify"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/rethink-sans": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "site-kit": "github:mtblck/site-kit#3b79986851c289dcb9b89563b7bc4e1255e54b7e"
+  }
+}

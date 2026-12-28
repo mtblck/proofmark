@@ -1,0 +1,26 @@
+/* Second pass: the hallmark row as the echo on the quieter sections. */
+.pm-plate-block {
+  display: grid;
+  gap: var(--space-m);
+}
+.pm-minirow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--color-ink);
+}
+.pm-minirow .is-blank {
+  color: var(--color-muted);
+  opacity: 0.55;
+}
+.pm-footer-about .pm-minirow {
+  margin: var(--space-xs) 0;
+}
+.pm-table tbody th .pm-punch {
+  margin-right: 10px;
+  vertical-align: -3px;
+}
+.pm-table tbody th .pm-punch:not(:has(.pm-punch-point)) {
+  color: var(--color-muted);
+  opacity: 0.55;
+}

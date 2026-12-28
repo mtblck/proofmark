@@ -1,0 +1,5 @@
+[
+  { "key": "home", "path": "/skills/proofmark/", "label": "Overview" },
+  { "key": "skills", "path": "/skills/proofmark/skills/", "label": "Skills" },
+  { "key": "how", "path": "/skills/proofmark/how-it-runs/", "label": "How it runs" }
+]

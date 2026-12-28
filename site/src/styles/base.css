@@ -1,0 +1,187 @@
+/* The Proofmark pages (mattblack.space/skills/proofmark/), in the direction DESIGN.md sets
+   with Showpiece's direct skill: a hallmark row struck into a plate. Paper ground, ink type,
+   one proof-red point; the hero plate is the same dark ink in both modes, because it is an
+   object, not UI. Colors, type, spacing and springs come from generated/tokens.css: change
+   design/tokens.json and regenerate, never hard-code one of those here.
+   Motion verb: struck. Things press in a few pixels, then rebound on the snap spring. */
+
+:root {
+  scroll-padding-top: 88px;
+  --pm-max: 1240px;
+  --pm-pad: var(--space-margin);
+  --pm-header: color-mix(in srgb, var(--color-ground) 92%, transparent);
+  --pm-shadow: color-mix(in srgb, var(--color-ink) 18%, transparent);
+}
+@media (min-width: 900px) {
+  :root {
+    --pm-pad: var(--space-xl);
+  }
+}
+body {
+  margin: 0;
+}
+.pm {
+  min-height: 100svh;
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--type-body-family);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-leading);
+  font-weight: var(--type-body-weight);
+  -webkit-font-smoothing: antialiased;
+}
+.pm *,
+.pm *::before,
+.pm *::after {
+  box-sizing: border-box;
+}
+.pm :where(h1, h2, h3, p, ul, ol, dl, dd, figure, pre, table) {
+  margin: 0;
+}
+.pm :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.pm a {
+  color: inherit;
+}
+.pm :where(a, button, summary) {
+  cursor: pointer;
+}
+.pm :where(a, button, summary, pre, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.pm-stage :where(a, button, pre, [tabindex]):focus-visible,
+.pm-cmd :where(a, button, pre, [tabindex]):focus-visible,
+.pm-cmd-inline :where(a, button, pre, [tabindex]):focus-visible,
+.pm-comment :where(a, button, pre, [tabindex]):focus-visible {
+  outline-color: var(--color-point);
+}
+.pm code,
+.pm pre {
+  font-family: var(--font-mono);
+}
+.pm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pm-skip {
+  position: absolute;
+  left: var(--space-m);
+  top: -100px;
+  z-index: 100;
+  padding: 12px 16px;
+  background: var(--color-ink);
+  color: var(--color-ground) !important;
+  font-weight: 600;
+}
+.pm-skip:focus {
+  top: var(--space-m);
+}
+.pm-wrap {
+  width: 100%;
+  max-width: calc(var(--pm-max) + 2 * var(--pm-pad));
+  margin: 0 auto;
+  padding: 0 max(var(--pm-pad), env(safe-area-inset-right)) 0 max(var(--pm-pad), env(safe-area-inset-left));
+}
+
+/* Type */
+.pm-display {
+  font-family: var(--type-display-family);
+  font-size: var(--type-display-size);
+  font-weight: var(--type-display-weight);
+  line-height: var(--type-display-leading);
+  letter-spacing: var(--type-display-tracking);
+  text-wrap: balance;
+  margin-left: -0.04em;
+}
+.pm-display-page {
+  font-size: clamp(2.75rem, 1.6rem + 5vw, 6rem);
+  max-width: 14ch;
+}
+.pm-h2 {
+  font-family: var(--type-title-family);
+  font-size: var(--type-title-size);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+  letter-spacing: var(--type-title-tracking);
+  text-wrap: balance;
+}
+.pm-lead {
+  max-width: 36em;
+  font-size: var(--type-lead-size);
+  line-height: var(--type-lead-leading);
+  text-wrap: pretty;
+}
+.pm-fine {
+  margin-top: var(--space-m);
+  font: var(--type-label-weight) var(--type-label-size) / 1.5 var(--type-label-family);
+  color: var(--color-muted);
+}
+.pm p a:not([class]),
+.pm-link {
+  display: inline-block;
+  padding: 6px 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition:
+    translate var(--spring-snap-duration) var(--spring-snap),
+    text-decoration-color var(--duration-quick) var(--ease-out),
+    text-decoration-thickness var(--duration-quick) var(--ease-out);
+}
+/* The secondary link is struck: it presses in and its underline thickens to proof red. */
+.pm p a:not([class]):hover,
+.pm-link:hover {
+  translate: 0 2px;
+  text-decoration-color: var(--color-point);
+  text-decoration-thickness: 3px;
+}
+
+/* Buttons: a punch face. Hover presses it in and rings it in proof red; press drives it home. */
+.pm .pm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--radius-plate);
+  background: var(--color-ink);
+  color: var(--color-ground);
+  font: 600 var(--type-nav-size) / 1 var(--font-text);
+  text-decoration: none;
+  box-shadow: 0 0 0 0 var(--color-point);
+  transition:
+    translate var(--spring-snap-duration) var(--spring-snap),
+    box-shadow var(--spring-snap-duration) var(--spring-snap);
+}
+.pm-btn:hover {
+  translate: 0 2px;
+  box-shadow: 0 0 0 3px var(--color-point);
+}
+.pm-btn:active {
+  translate: 0 4px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-point) 40%, transparent);
+  transition-duration: var(--duration-quick);
+}
+.pm .pm-btn-paper {
+  background: var(--color-on-stage);
+  color: var(--color-stage);
+}
+.pm .pm-btn-small {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: var(--type-code-size);
+}
+
+/* The punch mark, used as the section's echo of the plate. */
+.pm-punch {
+  flex: none;
+  color: var(--color-ink);
+}

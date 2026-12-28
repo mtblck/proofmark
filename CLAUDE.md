@@ -1,7 +1,8 @@
 # proofmark
 
 The Proofmark Claude Code plugin (formerly `pr-review` in mtblck/claude-marketplace):
-skills in `skills/`, the ready-for-review hook in `hooks/`. The repo is also its own
+skills in `skills/`, the ready-for-review hook in `hooks/`, its website in `site/`
+(`site/README.md`). The repo is also its own
 one-plugin marketplace (`proofmark@proofmark`); mtblck/claude-marketplace lists it as
 `proofmark@mtblck`, pinned by commit.
 
@@ -11,6 +12,7 @@ one-plugin marketplace (`proofmark@proofmark`); mtblck/claude-marketplace lists 
 
 ## Rules
 
+- When a skill's name, areas or limits change, update `site/src/data.js` too.
 - Bump `version` in `.claude-plugin/plugin.json` and add a `CHANGELOG.md` entry whenever
   what the plugin does changes, or installed copies keep the old one. The marketplace
   then needs its pin bumped to the new commit.
