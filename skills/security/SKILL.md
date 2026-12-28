@@ -1,6 +1,6 @@
 ---
 name: security
-description: Security audit of a whole repo, a directory or feature, or the current branch's changes - maps the attack surface and trust boundaries, checks access control, Supabase/Firebase rules, secrets, injection, headers/CSP, abuse limits, CI workflows and dependencies, verifies every finding and grades it. Use when asked for a security review or audit, before launching something public, or after adding auth, payments, uploads or a new API.
+description: Security audit of a whole repo, a directory or feature, or the current branch's changes - maps the attack surface and trust boundaries, checks access control, APIs and webhooks, Supabase/Firebase rules, secrets, injection, headers/CSP, abuse limits, CI workflows, package publishing and dependencies, verifies every finding and grades it. Use when asked for a security review or audit, before launching something public, or after adding auth, payments, uploads or a new API.
 argument-hint: "[path | feature | 'branch'] (default: whole repo)"
 ---
 
@@ -43,11 +43,11 @@ Write this map up first; it's part of the report and what every reviewer works f
 
 Start one subagent per area that applies, at once with the Agent tool, each with the
 map, the relevant sections of `checklist.md`, and the files in its area:
-1. Access control and data rules (access control; Supabase and Firebase).
+1. Access control and data rules (access control; APIs and webhooks; Supabase and Firebase).
 2. Injection, output and browser/HTTP (including CSP and headers).
 3. Secrets, configuration, data and privacy.
 4. Abuse and cost, uploads, desktop and extension surfaces, LLM features.
-5. CI, GitHub workflows and dependencies. Run `npm audit --package-lock-only
+5. CI, GitHub workflows, package publishing and dependencies. Run `npm audit --package-lock-only
    --omit=dev` (and once without `--omit=dev`) per lockfile; it reads the lockfile and
    executes nothing. Report advisories with whether the package ships (see the
    `dependency-review` plugin's reachability rules), not raw counts.

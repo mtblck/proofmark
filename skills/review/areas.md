@@ -26,7 +26,8 @@ When two correctness reviewers run (step 3), each works alone from its own file 
 ## Code quality and architecture
 
 Checklist: `../architecture/checklist.md`, plus the profile in
-`../architecture/profiles/` for the type of each app the PR touches. This reviewer also
+`../architecture/profiles/` for the type of each app the PR touches, and
+`../architecture/contracts.md` when the PR touches a contract (step 2). This reviewer also
 gets the size table from step 2.
 
 Judge the file the PR leaves behind, not only the lines it adds. For each changed file
@@ -38,6 +39,9 @@ the next feature make it worse? Then check:
   what moves into each.
 - Boundaries, duplication and the project-type rules in the profile. Search the repo
   before accepting a new helper: name the one that already exists.
+- Contracts: name each changed one, its audience and its callers, then whether the change
+  breaks them and how it is versioned. Check a changed package manifest against the profile.
+- Testability: new logic tied to the network, clock or database with no seam.
 - Dead code, misleading names, and complexity the change doesn't need.
 
 "The file was already like that" is a reason to raise a growing file, not to drop it.
@@ -48,6 +52,8 @@ This reviewer also gets the coverage report, if any, and `evidence.md`.
 
 Secrets, whether or not the Security area runs: a credential, token or private key in
 any changed file, docs, tests and fixtures included, is 🔴. Never print its value.
+
+For a contract (step 2), also use "Contract tests" in `../architecture/contracts.md`.
 
 New or changed behaviour with no test that would fail without it; tests that can't fail
 or assert the wrong thing; tests deleted, skipped or weakened; README, docs or comments
@@ -88,7 +94,8 @@ does anonymous get less), injection and XSS (anything reaching HTML, SQL, shell 
 unescaped), secrets or tokens in code, logs or responses, unsafe redirects or CORS/CSP
 changes, data exposed that shouldn't be, new dependencies and what they pull in. Work
 through the sections that apply to what the PR touches (e.g. RLS for a migration, the CI
-section for a workflow change).
+section for a workflow change, APIs and webhooks for an endpoint, Publishing for a package
+or its release workflow).
 
 ## Privacy
 

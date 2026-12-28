@@ -29,6 +29,28 @@ stacks the repo doesn't use.
   matcher gaps); the handler checks too.
 - IDs taken from the client can't reach rows of another user or tenant (IDOR).
 
+## APIs and webhooks
+
+Private and internal endpoints included: "only our app calls it" is not access control.
+
+- Each object and each field is authorized, not only the route: a body spread into an update
+  (`update({...body})`) lets the caller set `role` or `owner_id`, and a response that returns
+  the whole row leaks the columns the screen doesn't show.
+- API keys are random, scoped, revocable, shown once and stored hashed. They travel in a
+  header, never in a URL. A key that ships in a browser or app is public.
+- Calls between services carry their own identity, not only a network location or a shared
+  header a caller can set (`x-internal: true`, `x-user-id`).
+- Webhooks received: the signature is checked over the raw body with a constant-time compare
+  before anything is parsed or done, an old timestamp is refused when the sender signs one,
+  and a repeated ID is ignored. An unsigned call that can change data is reported as a
+  missing access check.
+- Webhook URLs that customers supply go through the SSRF rule below; each customer has their
+  own secret.
+- Cost per request is bounded: page size, body size, batch size, GraphQL depth.
+- Responses from other APIs are untrusted input too: validated, size-limited, and redirects
+  not followed with credentials.
+- Old versions, debug routes and API docs that shouldn't be public aren't left deployed.
+
 ## Supabase and Firebase
 
 - RLS is enabled on every table in an exposed schema, with policies for each
@@ -77,8 +99,9 @@ stacks the repo doesn't use.
   `Referrer-Policy`, `frame-ancestors` / `X-Frame-Options`, HSTS. The repo's
   `hosting:check` must still cover any header it changes.
 - CORS: no `*` with credentials; origins are an allowlist.
-- Cookies holding sessions are `HttpOnly`, `Secure`, `SameSite`. State-changing GET
-  requests don't exist.
+- Cookies holding sessions are `HttpOnly`, `Secure`, `SameSite`. No GET
+  creates, deletes, sends or pays; a sign-in callback may set a session once it has checked
+  `state`.
 - Third-party scripts and CDNs: pinned, with SRI where possible, and allowed by CSP on
   purpose.
 
@@ -128,6 +151,26 @@ stacks the repo doesn't use.
 - Lockfile changes match the manifest change; `resolved` URLs stay on the public
   registry. Dependabot PRs get the `dependency-review` plugin's full vetting instead.
 
+## Publishing
+
+For a repo that publishes a package, image or binary. Whoever controls the release
+workflow controls what runs on every user's machine.
+
+- Publishing uses the registry's trusted publishing (OIDC; npm, PyPI and crates.io have
+  it), not a stored token. A long-lived publish token in CI is Medium (🟡). On npm, turn off
+  token publishing for the package once trusted publishing works.
+- The publish job is its own job, runs only from a protected tag, branch or environment, and
+  alone holds `id-token: write`. It restores no cache that a PR can write and runs no PR
+  code. Code from a fork that can reach it is the worst case in this section.
+- Someone approves a release: a protected environment, or npm's staged publishing, where CI
+  stages the version and a person approves it with 2FA. Optional for a small package.
+- A public package from a public repo has provenance (automatic with npm trusted
+  publishing). npm makes none for a private repo: not a finding.
+- A private package can't be published publicly or replaced from outside: it has a scope the
+  owner controls, and `.npmrc` maps that scope to the private registry. An unscoped internal
+  name that anyone could register is a finding when an install would look for it publicly.
+- What ships is checked: no secrets, `.env` or internal URLs in the tarball or source maps.
+
 ## Don't report
 
 Common false positives. Reviewers and verifiers reject these unless the finding names a
@@ -135,7 +178,8 @@ concrete path to harm in this repo:
 
 - Denial of service or resource exhaustion in general ("an attacker could send many
   requests"). Missing rate limits are reported only for the endpoints in "Abuse and
-  cost", where each request costs money, sends something or writes data.
+  cost", where each request costs money, sends something or writes data. A page, batch or
+  query depth with no maximum on a public endpoint counts too: one request is enough.
 - Resource or memory leaks, unclosed handles: correctness or performance, not security.
 - Memory-safety bugs (buffer overflow, use-after-free) in memory-safe code (TypeScript,
   JavaScript, Python, GDScript, safe Rust).
@@ -150,4 +194,5 @@ concrete path to harm in this repo:
 - Anything that needs the attacker to already have write access to the default branch,
   the CI secrets, the machine or the user's browser extensions. A PR, its branch, a fork,
   a comment or an issue is not that access: those are the attackers the CI section is for.
+  A publish token stored in CI is the exception: "Publishing" reports it (Medium, 🟡).
 - Findings in tests, fixtures and examples, apart from real secrets committed there.

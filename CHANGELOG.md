@@ -1,5 +1,29 @@
 # Changelog
 
+## [3.3.0] - 2026-12-28
+
+### Added
+
+- Rules for anything other code depends on (`skills/architecture/contracts.md`): who the
+  callers are (public, private but deployed apart, or shipped together), what counts as a
+  breaking change for each, deprecation, new contracts, and tests that see what a caller
+  sees.
+- An API and backend profile: HTTP, errors, retries and idempotency, versions, GraphQL,
+  RPC, events, webhooks and MCP tools.
+- Testability rules for every project type, in the architecture checklist.
+- Security checks for APIs and webhooks, and for publishing packages (trusted publishing,
+  release approval, private packages kept private).
+
+### Changed
+
+- The library profile covers creating and maintaining npm packages: `exports`, module
+  formats, what the tarball holds, install scripts, private and monorepo packages, releases
+  and support. It has short rules for Python and Rust packages.
+- A PR that changes only a package manifest or an API spec now gets the architecture area.
+- An audit checks the packed tarball of a package that is published.
+- In a public repo, the architecture skill and saved audits leave out findings with security
+  or privacy impact from every area, not only the security one.
+
 ## [3.2.0] - 2026-12-28
 
 ### Added
@@ -56,6 +80,7 @@
 Earlier history (pr-review 1.0.0 to 2.2.1) is in
 [mtblck/claude-marketplace](https://github.com/mtblck/claude-marketplace/commits/main/plugins/pr-review).
 
+[3.3.0]: https://github.com/mtblck/proofmark/pull/6
 [3.2.0]: https://github.com/mtblck/proofmark/pull/5
 [3.1.0]: https://github.com/mtblck/proofmark/pull/3
 [3.0.0]: https://github.com/mtblck/proofmark/pull/1

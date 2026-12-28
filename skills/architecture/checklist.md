@@ -3,7 +3,9 @@
 Shared by the `architecture` audit (a whole repo) and the `review` skill's code
 quality and architecture angle (one PR), so a PR and an audit are judged by the same
 rules. The general rules below apply to every project. The project-type rules are in
-`profiles/`, next to this file: work out the type first, then read the profile.
+`profiles/`, next to this file: work out the type first, then read the profile. When other
+code depends on what the repo ships (a package, an API, a webhook, a table clients read),
+also read `contracts.md`.
 
 A limit in the repo's `CLAUDE.md` wins over the one here. Its `REVIEW.md` can also raise or lower a limit, name a file that is allowed to be
 big for a stated reason, or record a plan to split one. Those win over this file,
@@ -24,7 +26,8 @@ per app or package: judge each path by the type of the app it lives in.
 | `manifest.json` with `manifest_version` | Browser extension | `profiles/browser-extension.md` |
 | `src-tauri/`, Electron main process | Desktop app (its UI also uses web-app) | `profiles/desktop.md` |
 | React, Vue, Svelte, Next.js, Vite, Astro app; Supabase or another backend | Web app or SaaS | `profiles/web-app.md` |
-| A package with `bin`, `exports` or `main` and no app; a CLI; pyproject or Cargo library | Library or CLI | `profiles/library-cli.md` |
+| OpenAPI, GraphQL or `.proto` files; route handlers, server actions, edge functions or another server; an MCP server | API or backend service (often next to web-app) | `profiles/api.md` |
+| A package with `bin`, `exports` or `main` and no app; a CLI; pyproject or Cargo library | Library, package or CLI | `profiles/library-cli.md` |
 
 `REVIEW.md` can state the type in a `## Project type` section; that wins. When
 nothing matches, use the general rules only and say so.
@@ -97,6 +100,27 @@ How to apply:
   `catch`, no `catch` that logs and continues as if it worked, no swallowed promise.
   Errors that reach a user say what happened and what to do.
 
+## Testability
+
+Code that is hard to test is usually hard to change, for the same reason. The finding is
+the design, with the test it blocks named ("the quota rule can't be tested without a live
+database"), not that a test is missing: that belongs to the tests area.
+
+- What a function depends on is passed in or replaceable at one seam: the network, database,
+  clock, randomness, file system, environment. `Date.now()`, `fetch` or a client created in
+  the middle of logic is 🟡 when that logic has rules worth testing and the repo's test tools
+  can't already fake it (fake timers, MSW and the like can). A default argument is enough;
+  this doesn't call for a DI framework or an interface per class.
+- Decisions are separate from effects: work out what to do in a pure function, then do it.
+- Importing a module starts nothing (no connection, timer, listener or required variable).
+- Results can be observed: returned, thrown or emitted, not only logged or kept private.
+  Exporting an internal only so a test can reach it means it wants its own module.
+- State doesn't leak between tests: no module-level cache or singleton without a reset.
+- Failure can be triggered: each error path can be reached by an input or a fake.
+- Tests are fast and repeatable: no real network, no sleeps, no shared database rows, no
+  dependence on order, date or time zone. Mocks sit at the edge the repo owns. A test that
+  mocks the module under test, or repeats its implementation, proves nothing: 🟡.
+
 ## Readability
 
 - Names say what a thing is or does in the domain's words; booleans read as
@@ -130,7 +154,8 @@ How to apply:
   dependency pointing the wrong way between layers; a broken project-type rule the
   profile marks 🔴.
 - 🟡 growth past a 🟡 limit; a broken project-type rule with no severity of its own; duplicated logic; logic in the wrong layer; a second
-  way to do something the repo already does; a swallowed error.
+  way to do something the repo already does; a swallowed error; logic with rules worth
+  testing that can't be tested without the real network, clock or database.
 - 🔵 naming, comments, small simplifications with a concrete benefit.
 
 In an audit there is no change to measure: grade each file and function by its current

@@ -26,12 +26,14 @@ Paths below are relative to this skill's base directory.
 Read `CLAUDE.md`, `README.md`, `REVIEW.md` and `docs/`. Work out the project type
 with the table in `../architecture/checklist.md` (per app in a monorepo) and read
 its profile in `../architecture/profiles/`. For Godot, give each area its section of
-`../review/godot.md` too, with Rendering and sound going to architecture. Then choose the areas:
+`../review/godot.md` too, with Rendering and sound going to architecture. For a package or
+an API that others use, give architecture and tests `../architecture/contracts.md`, and list
+each contract with its audience. Then choose the areas:
 
 | Area | Run it when |
 | --- | --- |
 | Code quality and architecture | always |
-| Security | always (for a pure library or game: CI, secrets, and any network or file input) |
+| Security | always (for a pure library or game: CI, secrets, publishing, and any network or file input) |
 | Tests | always |
 | Docs | always |
 | Dependencies and dead code | always |
@@ -134,6 +136,7 @@ fix. Do none of these unless asked. A saved audit is `docs/audits/<YYYY-MM-DD>.j
 }
 ```
 
-In a public repo leave security out entirely, its grade and counts included, along with
-any vulnerable dependency, and say so when offering. The full report can go beside it as
+In a public repo leave security out entirely, its grade and counts included, along with any
+vulnerable dependency and any finding from another area with security or privacy impact,
+and say so when offering. The full report can go beside it as
 `docs/audits/<YYYY-MM-DD>.md`, under the same rule.

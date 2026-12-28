@@ -20,6 +20,9 @@ report) and stop there: the audit writes no tests. Otherwise:
 - Look for tests that prove little: no assertion, asserting a mock, skipped with no
   reason, or passing when the behaviour is broken.
 - Note what only an end-to-end script covers, and whether CI runs it.
+- Untested code that can't be tested as it is: name the seam it needs ("Testability" in
+  `../architecture/checklist.md`), since "add tests" isn't a plan.
+- For a package or an API, "Contract tests" in `../architecture/contracts.md`.
 
 Grade: 🔴 untested code that guards access, money or stored data; 🟡 untested core logic
 or a test that can't fail; 🔵 the rest.
@@ -59,6 +62,13 @@ This area owns the dependency audit. The security area doesn't repeat it.
   browser bundle, or one package bundled twice (page and worker).
 - **Licenses.** Each package's license allows this use, and the notices that MIT, BSD and
   Apache ask for ship with the built app: minifying strips them.
+- **Published packages.** Check the package users get, once it's built. Pack it with the
+  repo's own package manager into a temp folder (`pnpm pack` and `yarn pack` apply
+  `publishConfig` overrides and `workspace:` ranges, which npm leaves as they are; for npm,
+  `npm pack --ignore-scripts --pack-destination <temp folder>`), then on that tarball run
+  `npx publint@0.3 <tgz>` and `npx @arethetypeswrong/cli@0.18 <tgz>`, with
+  `--profile esm-only` for an ESM-only package and `--profile node16` for one that ships
+  both. Read the file list for things that shouldn't ship. Never run `npm publish`.
 - **Leftovers.** Features switched off for good, commented-out blocks, and TODOs with no
   issue. A feature that an ADR or CLAUDE.md says is shelved on purpose is not a finding.
 
