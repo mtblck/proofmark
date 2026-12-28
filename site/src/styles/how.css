@@ -1,0 +1,74 @@
+/* How it runs: the three places as three marks struck in order. */
+.pm-places {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-gutter);
+  margin-top: var(--space-m);
+  padding: var(--space-l);
+  border-radius: var(--radius-plate);
+  background: var(--color-stage);
+  color: var(--color-on-stage);
+}
+.pm-places li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  font-weight: var(--type-heading-weight);
+  font-size: var(--type-heading-size);
+  line-height: var(--type-heading-leading);
+}
+.pm-places .pm-punch {
+  color: var(--color-on-stage);
+  animation: pm-strike var(--spring-snap-duration) var(--spring-snap) both;
+  animation-delay: calc(200ms + var(--i) * 220ms);
+}
+@media (max-width: 760px) {
+  .pm-places {
+    grid-template-columns: 1fr;
+    padding: var(--space-m);
+  }
+}
+.pm-comment {
+  display: grid;
+  gap: var(--space-m);
+  padding: var(--space-l);
+  border-radius: var(--radius-plate);
+  background: var(--color-stage);
+  color: var(--color-on-stage);
+}
+.pm-comment .pm-minirow {
+  color: var(--color-on-stage);
+}
+.pm-comment .pm-minirow .is-blank {
+  color: var(--color-stage-blank);
+  opacity: 1;
+}
+.pm-comment-marker {
+  color: var(--color-stage-muted);
+  font-size: var(--type-code-size);
+  overflow-wrap: anywhere;
+}
+.pm-comment-title {
+  font: var(--type-subtitle-weight) var(--type-subtitle-size) / 1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.pm-comment-line {
+  color: var(--color-stage-muted);
+}
+.pm-comment-tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s) var(--space-m);
+  font: var(--type-code-weight) var(--type-code-size) / var(--type-code-leading) var(--font-mono);
+}
+.pm-comment-tally s {
+  text-decoration: line-through 2px var(--color-point);
+  color: var(--color-stage-muted);
+}
+.pm-section-tight {
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+}
+.pm-section-tight .pm-next {
+  margin-top: var(--space-l);
+}

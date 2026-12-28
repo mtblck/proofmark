@@ -1,0 +1,168 @@
+/* Inner pages */
+.pm-page-head {
+  display: grid;
+  gap: var(--space-l);
+  padding-top: clamp(56px, 10vh, 128px);
+  padding-bottom: var(--space-l);
+}
+.pm-toc ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pm-toc a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  font: var(--type-code-weight) var(--type-code-size) / 1 var(--font-mono);
+  text-decoration: none;
+  transition: translate var(--spring-snap-duration) var(--spring-snap), border-color var(--duration-quick) var(--ease-out);
+}
+/* Each chip is a blank die until it is struck: its point lands on hover. */
+.pm-toc a::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  transition: background var(--duration-quick), border-color var(--duration-quick) var(--ease-out);
+}
+.pm-toc a:hover {
+  translate: 0 2px;
+  border-color: var(--color-ink);
+}
+.pm-toc a:hover::before {
+  background: var(--color-point);
+  border-color: var(--color-point);
+}
+.pm-group {
+  padding-top: var(--space-l);
+  padding-bottom: var(--space-l);
+}
+.pm-group + .pm-group {
+  border-top: 1px solid var(--color-line);
+}
+.pm-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-gutter);
+  margin-top: var(--space-l);
+}
+.pm-skill {
+  display: grid;
+  gap: var(--space-m);
+  align-content: start;
+  padding-top: var(--space-m);
+  border-top: 2px solid var(--color-ink);
+}
+.pm-skill header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pm-skill h3 {
+  font: var(--type-subtitle-weight) var(--type-subtitle-size) / var(--type-subtitle-leading) var(--font-display);
+  letter-spacing: -0.02em;
+}
+.pm-skill dl {
+  display: grid;
+  gap: var(--space-s);
+}
+.pm-skill dl div {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: var(--space-m);
+}
+.pm-skill dt {
+  font: var(--type-label-weight) var(--type-label-size) / 1.6 var(--type-label-family);
+  color: var(--color-muted);
+}
+@media (max-width: 760px) {
+  .pm-skills {
+    grid-template-columns: 1fr;
+  }
+}
+.pm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pm-chips li {
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--color-ground);
+  border: 1px solid var(--color-line);
+  font-weight: var(--type-nav-weight);
+}
+.pm-next {
+  margin-top: var(--space-xl);
+}
+.pm-ways {
+  display: grid;
+  gap: var(--space-xl);
+}
+.pm-ways > li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--space-gutter);
+  padding-top: var(--space-l);
+  border-top: 2px solid var(--color-ink);
+}
+.pm-ways h3 {
+  font: var(--type-subtitle-weight) var(--type-subtitle-size) / var(--type-subtitle-leading) var(--font-display);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-s);
+}
+.pm-ways p {
+  max-width: 40em;
+  margin-bottom: var(--space-m);
+}
+.pm-way-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: var(--type-code-weight) var(--type-code-size) / 1 var(--font-mono);
+  color: var(--color-muted);
+}
+@media (max-width: 600px) {
+  .pm-ways > li {
+    /* minmax(0, …): a long command line scrolls in its panel instead of widening the page. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-m);
+  }
+}
+.pm-comment pre {
+  padding: var(--space-l);
+  border-radius: var(--radius-plate);
+  background: var(--color-stage);
+  color: var(--color-on-stage);
+  font-size: var(--type-code-size);
+  line-height: var(--type-code-leading);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pm-tune {
+  display: grid;
+  gap: 0;
+  border-top: 2px solid var(--color-ink);
+}
+.pm-tune li {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: var(--space-gutter);
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+.pm-tune h3 {
+  font: var(--type-code-weight) var(--type-code-size) / 1.5 var(--font-mono);
+}
+@media (max-width: 600px) {
+  .pm-tune li {
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
+  }
+}

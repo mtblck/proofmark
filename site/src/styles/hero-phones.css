@@ -1,0 +1,10 @@
+/* Phones: the plate becomes two rows of four, each die still big enough to tap. */
+@media (max-width: 700px) {
+  .pm-dies {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .pm-hero {
+    min-height: 0;
+  }
+}

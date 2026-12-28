@@ -1,0 +1,37 @@
+/* Between pages the header holds and the page presses in: a cross-document view transition. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: 200ms var(--ease-out) both pm-vt-out;
+}
+::view-transition-new(root) {
+  animation: var(--spring-snap-duration) var(--spring-snap) both pm-vt-in;
+}
+@keyframes pm-vt-out {
+  to {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes pm-vt-in {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+
+/* Reduced motion: every die is already struck or blank, nothing glints, nothing presses. */
+@media (prefers-reduced-motion: reduce) {
+  .pm *,
+  .pm *::before,
+  .pm *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

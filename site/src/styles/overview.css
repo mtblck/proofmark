@@ -1,0 +1,240 @@
+/* Sections */
+.pm-section {
+  padding-top: clamp(64px, 10vw, 140px);
+  padding-bottom: clamp(64px, 10vw, 140px);
+}
+.pm-section-tint {
+  background: var(--color-plate);
+}
+.pm-head {
+  display: grid;
+  gap: var(--space-m);
+  align-content: start;
+  max-width: 44em;
+}
+.pm-split {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--space-xl) var(--space-gutter);
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .pm-split {
+    grid-template-columns: 1fr;
+    gap: var(--space-l);
+  }
+}
+
+/* The areas: an index, each row stamped with its die, struck or blank. */
+.pm-areas {
+  margin-top: var(--space-xl);
+  border-top: 2px solid var(--color-ink);
+}
+.pm-areas li {
+  display: grid;
+  grid-template-columns: 34px 4fr 3fr 6fr;
+  gap: var(--space-m) var(--space-gutter);
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+.pm-areas .pm-punch {
+  align-self: center;
+}
+.pm-areas li.is-blank .pm-punch {
+  color: var(--color-muted);
+}
+.pm-areas h3 {
+  font-size: var(--type-heading-size);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
+}
+.pm-when {
+  font: var(--type-label-weight) var(--type-label-size) / 1.5 var(--type-label-family);
+  color: var(--color-muted);
+}
+@media (max-width: 760px) {
+  .pm-areas li {
+    grid-template-columns: 34px 1fr;
+  }
+  .pm-areas li > p {
+    grid-column: 2;
+  }
+}
+
+/* The verifier's ledger, borrowed from concept C: the struck findings stay on the page, crossed out. */
+.pm-ledger {
+  padding: var(--space-l);
+  border-radius: var(--radius-plate);
+  background: var(--color-stage);
+  color: var(--color-on-stage);
+  font: var(--type-code-weight) var(--type-code-size) / var(--type-code-leading) var(--font-mono);
+}
+.pm-ledger-head {
+  color: var(--color-stage-muted);
+  padding-bottom: var(--space-m);
+}
+.pm-finding {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-on-stage) 12%, transparent);
+}
+.pm-finding small {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-stage-muted);
+  font-size: var(--type-label-size);
+}
+.pm-finding s {
+  text-decoration: line-through 2px var(--color-point);
+  color: var(--color-stage-muted);
+}
+.pm-verdict {
+  color: var(--color-stage-muted);
+}
+.pm-finding.is-struck .pm-verdict {
+  color: var(--color-on-stage);
+  text-decoration: underline 2px var(--color-point);
+  text-underline-offset: 4px;
+}
+.pm-ledger-sum {
+  margin-top: var(--space-m);
+  padding: var(--space-m);
+  border-radius: var(--radius-tag);
+  background: var(--color-stage-plate);
+}
+.pm-ledger-sum b {
+  font-weight: 500;
+  text-decoration: underline 2px var(--color-point);
+  text-underline-offset: 4px;
+}
+@media (max-width: 520px) {
+  .pm-ledger {
+    padding: var(--space-m);
+    font-size: var(--type-label-size);
+  }
+  .pm-finding {
+    grid-template-columns: 22px 1fr;
+  }
+  .pm-verdict {
+    grid-column: 2;
+  }
+}
+
+/* Size: a ruler with the limit struck into it. */
+.pm-ruler {
+  position: relative;
+  height: 72px;
+  margin-bottom: var(--space-l);
+  border-bottom: 2px solid var(--color-ink);
+}
+.pm-ruler-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(431 / 500 * 100%);
+  height: 18px;
+  background: var(--color-ink);
+}
+.pm-ruler-tick {
+  position: absolute;
+  left: calc(var(--at) * 100%);
+  bottom: 26px;
+  translate: -50% 0;
+  font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-family);
+  color: var(--color-muted);
+}
+.pm-ruler-tick::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 34px;
+  margin: 4px 0 0 -1px;
+  background: var(--color-muted);
+}
+.pm-ruler-tick.is-limit {
+  color: var(--color-ink);
+}
+.pm-ruler-tick.is-limit::after {
+  background: var(--color-point);
+  width: 3px;
+}
+.pm-ruler-end {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font: 600 var(--type-small-size) / 1 var(--font-text);
+}
+.pm-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.pm-table th,
+.pm-table td {
+  padding: 14px 8px 14px 0;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: baseline;
+}
+.pm-table thead th {
+  font: var(--type-label-weight) var(--type-label-size) / 1.4 var(--type-label-family);
+  color: var(--color-muted);
+  border-bottom: 2px solid var(--color-ink);
+}
+.pm-table tbody th {
+  font-weight: var(--type-nav-weight);
+}
+.pm-table td {
+  font-family: var(--font-mono);
+  font-size: var(--type-code-size);
+  white-space: nowrap;
+}
+
+/* Install */
+.pm-install-grid {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: var(--space-l) var(--space-gutter);
+}
+.pm-install-steps {
+  display: grid;
+  gap: var(--space-m);
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .pm-install-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.pm-cmd {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-s);
+  padding: var(--space-m);
+  border-radius: var(--radius-plate);
+  background: var(--color-stage);
+  color: var(--color-on-stage);
+  min-width: 0;
+}
+.pm-cmd pre {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--type-code-size);
+  line-height: var(--type-code-leading);
+}
+.pm .pm-cmd .pm-btn {
+  background: var(--color-on-stage);
+  color: var(--color-stage);
+}
+@media (max-width: 520px) {
+  .pm-cmd {
+    flex-direction: column;
+  }
+}

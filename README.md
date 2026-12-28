@@ -8,6 +8,8 @@ Each review works out the project type and what the PR does, runs only the areas
 apply, verifies every finding before it reports it, and holds file size limits so a
 file that grows a little in every PR still gets caught.
 
+More at [mattblack.space/skills/proofmark](https://mattblack.space/skills/proofmark/).
+
 Formerly `pr-review` in [mtblck/claude-marketplace](https://github.com/mtblck/claude-marketplace)
 (moved at its version 2.2.1, first piloted in `mtblck/boards`). The commands are now
 `/proofmark:review`, `/proofmark:audit` and so on.
@@ -216,7 +218,7 @@ the audit uses when they are on) are in
 ## Licence
 
 MIT, see [LICENSE](LICENSE). [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists
-the ideas it draws on.
+the ideas it draws on and the website's fonts.
 
-The Proofmark name and logos, and everything in `brand/`, are not covered by the MIT licence; see
+The Proofmark name and logos, everything in `brand/` and the copies of the mark in `site/`, are not covered by the MIT licence; see
 [`brand/LICENSE`](brand/LICENSE) and [`brand/TRADEMARKS.md`](brand/TRADEMARKS.md).
