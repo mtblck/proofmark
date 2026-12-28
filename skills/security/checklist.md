@@ -99,8 +99,9 @@ Private and internal endpoints included: "only our app calls it" is not access c
   `Referrer-Policy`, `frame-ancestors` / `X-Frame-Options`, HSTS. The repo's
   `hosting:check` must still cover any header it changes.
 - CORS: no `*` with credentials; origins are an allowlist.
-- Cookies holding sessions are `HttpOnly`, `Secure`, `SameSite`. State-changing GET
-  requests don't exist.
+- Cookies holding sessions are `HttpOnly`, `Secure`, `SameSite`. No GET
+  creates, deletes, sends or pays; a sign-in callback may set a session once it has checked
+  `state`.
 - Third-party scripts and CDNs: pinned, with SRI where possible, and allowed by CSP on
   purpose.
 

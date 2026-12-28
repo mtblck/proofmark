@@ -6,7 +6,9 @@ has routes that others call: a web app with a public API uses both. Who may call
 webhook signatures and abuse limits are in the security checklist.
 
 For a backend whose only caller is its own app, use Structure, HTTP, and Retries, time and
-load. The spec, versioning and retirement rules are for public APIs and ones deployed apart.
+load, the migration rule under Versions and maintenance, and the last section for any events,
+webhooks or tools it has. The spec, versioning and retirement rules are for public APIs and
+ones deployed apart.
 
 ## Structure
 

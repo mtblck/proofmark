@@ -14,8 +14,8 @@ you assumed. A repo can state it in `REVIEW.md` or `CLAUDE.md`; that wins.
 
 | Audience | Examples | A breaking change needs |
 | --- | --- | --- |
-| **Public** | an npm, PyPI or crates package, a documented API, webhooks to customers | a new major or API version, a changelog entry with the migration, and a deprecation period first |
-| **Private, deployed apart** | a mobile app, browser extension or other service calling your API; an internal package installed by other repos; a table one of those reads | old and new working side by side until every caller has moved |
+| **Public** | an npm, PyPI or crates package (and an internal one that other repos install, since they choose when to upgrade), a documented API, webhooks to customers | a new major or API version, a changelog entry with the migration, and a deprecation period first |
+| **Private, deployed apart** | a mobile app, browser extension or other service calling your API; a table one of those reads | old and new working side by side until every caller has moved |
 | **Private, shipped together** | a workspace package, a route, server action or table only this app's own web frontend uses | every caller updated in the same PR |
 
 - A tab opened before a deploy still calls the old shape, whether that is a route, a server
@@ -46,13 +46,14 @@ Breaking:
 Not breaking: a new optional input, a new output field (when the contract says to ignore
 unknown ones), a new export or endpoint, a fix that restores documented behaviour.
 
-- 🔴 **Public:** a breaking change with neither a new major version nor a marker for one that
+- 🔴 **Public, installed by the caller** (a package or CLI): a breaking change with neither a new major version nor a marker for one that
   the release process reads (a major changeset, `feat!:`, `BREAKING CHANGE:`, a line under
   Unreleased). The number itself may be bumped later, by the release PR. Before 1.0 a minor
   version or changeset is enough, with a changelog line. No deprecation first is 🟡.
+- 🔴 **Public, run by you** (an API or webhooks): the version callers use now changes under
+  them. It needs a new API version, or old and new both working; a commit marker is not one.
 - 🔴 **Private, deployed apart:** old and new don't both work until the callers have moved. A
-  marker or version number doesn't help an app that is already installed. An internal
-  package is the exception: its callers choose when to upgrade, so treat it as public.
+  marker or version number doesn't help an app that is already installed.
 - 🔴 **Any audience:** code in the same repo still uses the old shape. Grep for callers and
   tests. Docs and examples that still show it are 🟡.
 - Name the caller and what it gets in the finding ("`GET /v1/orders` returned `total` as a
