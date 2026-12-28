@@ -66,7 +66,7 @@ that apply, in parallel:
 | --- | --- |
 | Correctness | always |
 | Tests, docs and repo rules | always |
-| Code quality and architecture | when source code changes (skills, hooks and scripts count) |
+| Code quality and architecture | when source code, a package manifest or an API spec changes (skills, hooks and scripts count) |
 | Security | on everything except docs, tests, copy and pure styling |
 | Privacy | when personal data, user content, third parties, analytics or LLM calls are involved |
 | Accessibility | when UI markup, components or styles change, or a game's input, menus or HUD |
@@ -121,14 +121,32 @@ Growth under 10 lines is 🟡 at most. Tests, generated code and data are exempt
 
 Architecture rules depend on the project type:
 [web app or SaaS](skills/architecture/profiles/web-app.md),
+[API or backend service](skills/architecture/profiles/api.md),
 [Godot game](skills/architecture/profiles/godot.md),
 [Claude plugin](skills/architecture/profiles/claude-plugin.md),
 [browser extension](skills/architecture/profiles/browser-extension.md),
 [desktop app](skills/architecture/profiles/desktop.md),
-[library or CLI](skills/architecture/profiles/library-cli.md).
+[library, package or CLI](skills/architecture/profiles/library-cli.md).
 
 A Godot game also gets [its own checks in every area](skills/review/godot.md): what goes
 wrong on screen, in sound and in play while the tests still pass.
+
+### APIs, packages and testability
+
+When other code depends on what a repo ships, the review also uses
+[`contracts.md`](skills/architecture/contracts.md). It first works out who the callers are,
+because that decides how strict to be:
+
+| Callers | A breaking change needs |
+| --- | --- |
+| Public (an npm package, a documented API, customer webhooks) | a new major version, migration notes and a deprecation first |
+| Private, deployed apart (a mobile app, another service or repo) | old and new working side by side until every caller has moved |
+| Private, shipped together (a workspace package, the app's own routes) | every caller updated in the same PR |
+
+It then checks the design of new contracts, the npm package that users really get, how it
+is published, and whether tests cover the contract from the caller's side. Testability
+(can the logic run without the real network, clock or database?) is checked in every
+project type.
 
 ### Running it
 
@@ -199,8 +217,8 @@ already there, which no PR review reports:
   and churn, maps dependencies, applies the project-type rules, and gives each oversized
   file a split plan as a series of small PRs.
 - `/proofmark:security`: maps the attack surface and trust boundaries, then checks
-  access control, Supabase/Firebase rules, secrets, injection, headers and CSP,
-  abuse limits, CI workflows and dependencies; verified, graded Critical to Low.
+  access control, APIs and webhooks, Supabase/Firebase rules, secrets, injection, headers
+  and CSP, abuse limits, CI workflows, package publishing and dependencies; verified, graded Critical to Low.
 - `/proofmark:privacy`: maps what data is collected, where it goes and how long it stays,
   then checks it against the privacy page and store listings.
 - `/proofmark:accessibility`: WCAG 2.2 AA. A code pass, then a real-browser pass

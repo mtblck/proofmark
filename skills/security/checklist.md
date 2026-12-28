@@ -29,6 +29,27 @@ stacks the repo doesn't use.
   matcher gaps); the handler checks too.
 - IDs taken from the client can't reach rows of another user or tenant (IDOR).
 
+## APIs and webhooks
+
+Private and internal endpoints included: "only our app calls it" is not access control.
+
+- Each object and each field is authorized, not only the route: a body spread into an update
+  (`update({...body})`) lets the caller set `role` or `owner_id`, and a response that returns
+  the whole row leaks the columns the screen doesn't show.
+- API keys are random, scoped, revocable, shown once and stored hashed. They travel in a
+  header, never in a URL. A key that ships in a browser or app is public.
+- Calls between services carry their own identity, not only a network location or a shared
+  header a caller can set (`x-internal: true`, `x-user-id`).
+- Webhooks received: the signature is checked over the raw body with a constant-time
+  compare before anything is parsed or done, old timestamps are refused, and a repeated ID
+  is ignored. An unsigned call that can change data is reported as a missing access check.
+- Webhook URLs that customers supply go through the SSRF rule below; each customer has their
+  own secret.
+- Cost per request is bounded: page size, body size, batch size, GraphQL depth.
+- Responses from other APIs are untrusted input too: validated, size-limited, and redirects
+  not followed with credentials.
+- Old versions, debug routes and API docs that shouldn't be public aren't left deployed.
+
 ## Supabase and Firebase
 
 - RLS is enabled on every table in an exposed schema, with policies for each
@@ -127,6 +148,26 @@ stacks the repo doesn't use.
   install-script story, licence compatible, and what they pull in transitively.
 - Lockfile changes match the manifest change; `resolved` URLs stay on the public
   registry. Dependabot PRs get the `dependency-review` plugin's full vetting instead.
+
+## Publishing
+
+For a repo that publishes a package, image or binary. Whoever controls the release
+workflow controls what runs on every user's machine.
+
+- Publishing uses the registry's trusted publishing (OIDC; npm, PyPI and crates.io have
+  it), not a stored token. A long-lived publish token in CI is a finding. On npm, turn off
+  token publishing for the package once trusted publishing works.
+- The publish job is its own job, runs only from a protected tag, branch or environment, and
+  alone holds `id-token: write`. It restores no cache that a PR can write and runs no PR
+  code. Code from a fork that can reach it is the worst case in this section.
+- Someone approves a release: a protected environment, or npm's staged publishing, where CI
+  stages the version and a person approves it with 2FA. Optional for a small package.
+- A public package from a public repo has provenance (automatic with npm trusted
+  publishing). npm makes none for a private repo: not a finding.
+- A private package can't be published publicly or replaced from outside: it has a scope the
+  owner controls, and `.npmrc` maps that scope to the private registry. An unscoped internal
+  name that anyone could register is a finding when an install would look for it publicly.
+- What ships is checked: no secrets, `.env` or internal URLs in the tarball or source maps.
 
 ## Don't report
 

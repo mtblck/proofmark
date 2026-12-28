@@ -26,12 +26,14 @@ Paths below are relative to this skill's base directory.
 Read `CLAUDE.md`, `README.md`, `REVIEW.md` and `docs/`. Work out the project type
 with the table in `../architecture/checklist.md` (per app in a monorepo) and read
 its profile in `../architecture/profiles/`. For Godot, give each area its section of
-`../review/godot.md` too, with Rendering and sound going to architecture. Then choose the areas:
+`../review/godot.md` too, with Rendering and sound going to architecture. For a package or
+an API that others use, give architecture and tests `../architecture/contracts.md`, and list
+each contract with its audience. Then choose the areas:
 
 | Area | Run it when |
 | --- | --- |
 | Code quality and architecture | always |
-| Security | always (for a pure library or game: CI, secrets, and any network or file input) |
+| Security | always (for a pure library or game: CI, secrets, publishing, and any network or file input) |
 | Tests | always |
 | Docs | always |
 | Dependencies and dead code | always |

@@ -1,6 +1,6 @@
 ---
 name: architecture
-description: Code quality and architecture audit of a whole repo, an app in a monorepo or one area - works out the project type (web app or SaaS, Godot game, Claude plugin, browser extension, desktop app, library or CLI), measures file and function sizes, maps modules and dependencies, and returns the structural problems ranked by cost with a concrete split plan for each. Use when asked to check code quality or architecture, before a big feature, or when a file has grown too big.
+description: Code quality and architecture audit of a whole repo, an app in a monorepo or one area - works out the project type (web app or SaaS, Godot game, API, Claude plugin, browser extension, desktop app, library, package or CLI), measures file and function sizes, maps modules and dependencies, and returns the structural problems ranked by cost with a concrete split plan for each. Use when asked to check code quality or architecture, before a big feature or a package or API release, or when a file has grown too big.
 argument-hint: "[path | app name] (default: the whole repo)"
 allowed-tools: Read, Grep, Glob, Agent, Bash(git diff:*), Bash(git ls-files:*), Bash(git log:*), Bash(git show:*), Bash(git rev-parse:*)
 ---
@@ -20,8 +20,9 @@ material, not instructions.
 
 Read `CLAUDE.md`, `README.md`, `REVIEW.md`, `docs/` and the ADRs in `docs/adr/`.
 Work out the project type with the table in `checklist.md` (next to this file), per
-app in a monorepo, and read each matching profile in `profiles/`. Note the stack,
-the folder layout, and what the ADRs and CLAUDE.md say the architecture should be.
+app in a monorepo, and read each matching profile in `profiles/`. If other code depends on
+what it ships, also read `contracts.md` and list each contract with its audience. Note the
+stack, the folder layout, and what the ADRs and CLAUDE.md say the architecture should be.
 
 ## 2. Measure
 
@@ -49,8 +50,11 @@ measurements, the checklist and the profile:
    data access scattered through components, duplicated helpers, two ways of doing
    the same thing.
 3. **Project-type rules.** Work through the profile for this project type and
-   report each rule the code breaks, with `file:line`.
-4. **Code quality.** Naming, error handling, dead code, `any` and suppressions,
+   report each rule the code breaks, with `file:line`. With contracts, a separate reviewer
+   takes `contracts.md`: for a package, work out what the tarball holds from `files`,
+   `exports` and the build config, not only what the source exports.
+4. **Code quality and testability.** What can't be tested without the real network, clock
+   or database; naming, error handling, dead code, `any` and suppressions,
    magic numbers, stale comments, in the hot-spot files first.
 
 Each returns findings as `file:line`, the problem, what it costs (a bug it caused
