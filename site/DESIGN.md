@@ -96,7 +96,7 @@ struck findings and the blank rings for skipped areas only make sense for this p
 - 2026-12-27: Matt picked concept A, Hallmark row.
 - C's ledger is borrowed for the verifier section, since the verifier is what makes the
   reviews trustworthy.
-- JSON-LD comes from the portfolio's prerender, through Proofmark's `content/projects.json` entry.
+- JSON-LD comes from site-kit's build, from `site.config.js` and each page's head.
 - First blind critic score 7.25 (Design 7, Usability 7.5, Creativity 7, Content 8). Its top fixes
   (carrying the row into the inner pages, a lighter skills grid, the how-it-runs diagram, the
   plate hint above the fold, phone code wrapping, footer ending) were made in a second pass.

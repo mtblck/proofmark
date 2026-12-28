@@ -12,4 +12,4 @@ npm run verify    # browser checks on the build; CHROME_PATH uses an installed C
 npm run fonts     # after changing a font package
 ```
 
-A merge to `main` deploys it as its own Vercel project, with `site/` as the root directory. The portfolio at mattblack.space sends `/skills/proofmark/` to that project, and the project's own address redirects there.
+A merge to `main` deploys it as its own Vercel project, with `site/` as the root directory. The portfolio at mattblack.space sends `/skills/proofmark/` to that project, and the project's own address redirects there. On a preview deployment, open `/skills/proofmark/`: its bare address goes to the live site.

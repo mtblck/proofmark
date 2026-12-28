@@ -25,5 +25,6 @@ one-plugin marketplace (`proofmark@proofmark`); mtblck/claude-marketplace lists 
   security findings, and anything else about a private or public project's weaknesses
   out of it.
 - `brand/` is not MIT: keep its LICENSE and TRADEMARKS.md, and say so wherever the licence
-  comes up. Redraw with `brand/draw.mjs`, then re-export with Logowright's `export.mjs`.
+  comes up. Redraw with `brand/draw.mjs`, then re-export with Logowright's `export.mjs`,
+  and copy the results to `site/public/` and `site/src/Mark.jsx`.
 - Commit as `mtblck <105079242+mtblck@users.noreply.github.com>`.

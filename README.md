@@ -218,7 +218,7 @@ the audit uses when they are on) are in
 ## Licence
 
 MIT, see [LICENSE](LICENSE). [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists
-the ideas it draws on.
+the ideas it draws on and the website's fonts.
 
-The Proofmark name and logos, and everything in `brand/`, are not covered by the MIT licence; see
+The Proofmark name and logos, everything in `brand/` and the copies of the mark in `site/`, are not covered by the MIT licence; see
 [`brand/LICENSE`](brand/LICENSE) and [`brand/TRADEMARKS.md`](brand/TRADEMARKS.md).

@@ -1,6 +1,14 @@
 # Third-party notices
 
-Proofmark is Matt's own work, covered by `LICENSE` (MIT). Nothing is vendored.
+Proofmark is Matt's own work, covered by `LICENSE` (MIT). The fonts
+below are the only files in the repo that come from someone else.
+
+## Fonts
+
+In `site/public/fonts/`, for the website, each with its full license beside it:
+
+- Rethink Sans (SIL Open Font License 1.1, © 2022 The Rethink Sans Project Authors)
+- IBM Plex Mono (SIL Open Font License 1.1, © 2017 IBM Corp.)
 
 ## Ideas adapted
 
