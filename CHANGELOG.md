@@ -1,5 +1,23 @@
 # Changelog
 
+## [3.5.0] - 2026-12-30
+
+### Added
+
+- `dependabot --out`: writes the verdict comment to `/tmp/depreview/comment.md` instead
+  of posting it, so a workflow can run the review with a read-only token and post the
+  comment from a separate job. `--comment` still posts directly.
+
+### Changed
+
+- `dependabot`: narrower `allowed-tools`. `npm diff` and `npm pack` are allowed only with
+  `--ignore-scripts` first (and `npm pack` only into `/tmp/depreview/`), and `tar` and
+  `unzip` only on files under `/tmp/depreview/`. The skill's commands are written in
+  those forms, and the registry and `/tmp/depreview/` rules now match a path that goes on
+  after the slash (the earlier `:*` form needed a space there).
+- `dependabot`: a PR whose comment says HOLD: TOO NEW is reviewed again on a later run
+  even when Dependabot hasn't pushed, so the hold can be lifted.
+
 ## [3.4.0] - 2026-12-30
 
 ### Added

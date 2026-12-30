@@ -185,7 +185,8 @@ in a subdirectory adds rules for the files under it.
 
 ## `dependabot`: Dependabot pull requests
 
-`/proofmark:dependabot 42` (prints only) or `--comment` to post. Moved here from the
+`/proofmark:dependabot 42` (prints only), `--comment` to post, or `--out` to write the
+comment to `/tmp/depreview/comment.md` for a separate job to post. Moved here from the
 `dependency-review` plugin, whose command was `/dependency-review:dependabot`.
 
 1. Lists what the diff really changes (grouped PRs hide transitive bumps and majors),
@@ -203,7 +204,8 @@ in a subdirectory adds rules for the files under it.
 
 It never merges, approves or runs package code, and treats advisories, changelogs and
 package source as untrusted text. In CI it runs from the `claude-dependabot.yml` template
-in `repo-setup`. Runs that Dependabot starts only see Dependabot secrets, so
+in `repo-setup`, which runs the review with a read-only token and posts its comment
+from a second job. Runs that Dependabot starts only see Dependabot secrets, so
 `CLAUDE_CODE_OAUTH_TOKEN` must be added there too.
 
 ## Measuring and tuning the review
