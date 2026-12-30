@@ -166,8 +166,8 @@ and only read it.
   `checksum` (must equal `Cargo.lock`), `yanked`.
 - Code diff: `curl -sSfL https://static.crates.io/crates/<name>/<name>-<ver>.crate -o
   /tmp/depreview/<name>-<ver>.crate -A mtblck-proofmark` for both versions,
-  `tar -xzf /tmp/depreview/<name>-<ver>.crate -C /tmp/depreview/<name>-<ver>` each into
-  its own directory, `diff -r`. A new or changed `build.rs` or
+  `mkdir -p /tmp/depreview/<name>-<ver>` and `tar -xzf /tmp/depreview/<name>-<ver>.crate
+  -C /tmp/depreview/<name>-<ver>` each into its own directory, `diff -r`. A new or changed `build.rs` or
   proc-macro is Cargo's install script: red flag unless the changelog explains it.
 - Lockfile hygiene: `source = "registry+https://github.com/rust-lang/crates.io-index"`
   and a `checksum` on every changed entry.
@@ -181,7 +181,8 @@ and only read it.
 - Code diff: download the old and new wheel (the sdist if there is no wheel) from the
   `url` in the JSON with `curl -sSfL https://files.pythonhosted.org/... -o
   /tmp/depreview/<file>`, `unzip -q /tmp/depreview/<file> -d /tmp/depreview/<dir>` (or
-  `tar -xzf /tmp/depreview/<file> -C /tmp/depreview/<dir>`) each, `diff -r`. Python-specific: new `.pth` files (they
+  `mkdir -p /tmp/depreview/<dir>` and `tar -xzf /tmp/depreview/<file> -C
+  /tmp/depreview/<dir>`) each, `diff -r`. Python-specific: new `.pth` files (they
   run at interpreter start), `setup.py` / build-backend changes, code that runs at
   import time in `__init__.py`.
 - Lockfile hygiene: a lockfile's changed sources are `https://pypi.org/simple` with
