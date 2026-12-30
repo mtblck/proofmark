@@ -2,7 +2,7 @@
 name: dependabot
 description: Review a Dependabot pull request (security or version update) - list what the diff really changes, classify every advisory's reachability in this repo with file:line evidence, vet every introduced version for supply-chain red flags, and post one verdict comment. Use from the Dependabot review workflow, or when asked to review a Dependabot PR.
 argument-hint: "[--comment | --out] <owner/repo/pull/N | PR number>"
-allowed-tools: Read, Grep, Glob, Agent, Bash(gh api:*), Bash(git fetch:*), Bash(git diff:*), Bash(git log:*), Bash(git show:*), Bash(git rev-parse:*), Bash(git cat-file:*), Bash(npm view:*), Bash(npm diff --ignore-scripts:*), Bash(npm pack --ignore-scripts --pack-destination /tmp/depreview/:*), Bash(jq:*), Bash(mkdir -p /tmp/depreview/:*), Bash(tar -xzf /tmp/depreview/:*), Bash(unzip -q /tmp/depreview/:*), Edit(//tmp/depreview/comment.md), Bash(diff -r:*), Bash(curl -sSf https://api.osv.dev/:*), Bash(curl -sSf https://pypi.org/:*), Bash(curl -sSfL https://files.pythonhosted.org/:*), Bash(curl -sSf https://crates.io/:*), Bash(curl -sSfL https://static.crates.io/:*)
+allowed-tools: Read, Grep, Glob, Agent, Bash(gh api:*), Bash(git fetch:*), Bash(git diff:*), Bash(git log:*), Bash(git show:*), Bash(git rev-parse:*), Bash(git cat-file:*), Bash(npm view:*), Bash(npm diff --ignore-scripts:*), Bash(npm pack --ignore-scripts --pack-destination /tmp/depreview/*), Bash(jq:*), Bash(mkdir -p /tmp/depreview/*), Bash(tar -xzf /tmp/depreview/*), Bash(unzip -q /tmp/depreview/*), Edit(//tmp/depreview/comment.md), Bash(diff -r:*), Bash(curl -sSf https://api.osv.dev/*), Bash(curl -sSf https://pypi.org/*), Bash(curl -sSfL https://files.pythonhosted.org/*), Bash(curl -sSf https://crates.io/*), Bash(curl -sSfL https://static.crates.io/*)
 ---
 
 # Review a Dependabot pull request
@@ -29,7 +29,8 @@ Arguments: a PR reference (`owner/repo/pull/N`, a URL, or a number) and an optio
   --pack-destination /tmp/depreview/<dir> <spec>`, and `curl` of the registry URLs in
   `allowed-tools`, unpacked under `/tmp/depreview/`. Write each command in exactly the
   form this skill gives (options first, as shown): `allowed-tools` matches the start of
-  the command, so another order is refused. Tests and builds
+  the command, so another order is refused. Keep every path inside `/tmp/depreview/`
+  (no `..`). Tests and builds
   are CI's job; you read CI's result (step 4).
 - **Read-only on GitHub.** Every `gh api` call is a GET, except the one comment in
   step 6 with `--comment` (POST, or PATCH of your earlier comment). With `--out`, every
@@ -49,7 +50,8 @@ Arguments: a PR reference (`owner/repo/pull/N`, a URL, or a number) and an optio
   `git diff origin/<base>...<head.sha>`).
 - `gh api --paginate repos/<owner>/<repo>/issues/<n>/comments`: find a comment
   containing `<!-- dependabot-review head=`. Same sha as `head.sha`: stop, already
-  reviewed (with `--out`, write no file). Different sha: you will update that comment in
+  reviewed (with `--out`, write no file), unless its verdict is HOLD: TOO NEW, which a
+  later run re-checks. Different sha: you will update that comment in
   step 6.
 - Rules from the base branch (`git show origin/<base>:<path>`): root `CLAUDE.md`,
   `REVIEW.md` if present, and `.github/dependabot.yml` (groups, held majors and
