@@ -149,7 +149,7 @@ Private and internal endpoints included: "only our app calls it" is not access c
 - New dependencies: needed (not a one-liner the repo could own), maintained, a sane
   install-script story, licence compatible, and what they pull in transitively.
 - Lockfile changes match the manifest change; `resolved` URLs stay on the public
-  registry. Dependabot PRs get the `dependency-review` plugin's full vetting instead.
+  registry. Dependabot PRs get the `dependabot` skill's full vetting instead.
 
 ## Publishing
 

@@ -131,7 +131,7 @@ export function How() {
             </a>
             <br />
             <a className="pm-link" href={pathOf('skills')}>
-              See all ten skills
+              See all eleven skills
             </a>
           </p>
         </div>
