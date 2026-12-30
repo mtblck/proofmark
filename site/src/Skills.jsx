@@ -9,11 +9,11 @@ export function Skills() {
     <Shell current="skills">
       <section className="pm-page-head pm-wrap" aria-labelledby="pm-title">
         <h1 id="pm-title" className="pm-display pm-display-page">
-          Ten skills, one checklist
+          Eleven skills, one checklist
         </h1>
         <p className="pm-lead">
           A PR review and an audit read the same checklist for each area, so a pull request and the whole project are judged by
-          the same rules. Ask in words, or call a skill by name.
+          the same rules. Dependabot PRs get their own review, which vets every new version’s supply chain. Ask in words, or call a skill by name.
         </p>
         <nav aria-label="Skills on this page" className="pm-toc">
           <ul>
