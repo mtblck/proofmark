@@ -57,6 +57,29 @@ In the [Claude GitHub Action](https://github.com/anthropics/claude-code-action):
 The full workflow is the `claude-review.yml` template in that marketplace's
 `repo-setup` plugin.
 
+## `dependabot`: Dependabot pull requests
+
+`/proofmark:dependabot 42` (prints only) or `--comment` to post. Moved here from the
+`dependency-review` plugin, whose command was `/dependency-review:dependabot`.
+
+1. Lists what the diff really changes (grouped PRs hide transitive bumps and majors),
+   and which advisories it fixes or leaves open.
+2. Classifies every advisory as EXPLOITABLE, REACHABLE BUT PRECONDITION UNMET, NOT
+   REACHABLE or UNDETERMINED, with `file:line` evidence. "Shipped" means bundled into
+   the browser build or running on the server, not the dependencies/devDependencies
+   split; build tools still matter because they run in CI and Vercel builds with secrets.
+3. Vets every introduced version, transitive ones included: age (under 3 days is
+   TOO NEW), publisher, provenance, install scripts / `build.rs` / `.pth`, new
+   dependencies, the code diff, lockfile hygiene. npm, Cargo, PyPI and GitHub Actions.
+4. Reads CI's result instead of installing anything, and posts one comment with a
+   verdict: SAFE TO MERGE, HOLD: TOO NEW, DO NOT MERGE: SUPPLY-CHAIN RED FLAG or
+   NEEDS HUMAN REVIEW. It updates that comment when Dependabot pushes again.
+
+It never merges, approves or runs package code, and treats advisories, changelogs and
+package source as untrusted text. In CI it runs from the `claude-dependabot.yml` template
+in `repo-setup`. Runs that Dependabot starts only see Dependabot secrets, so
+`CLAUDE_CODE_OAUTH_TOKEN` must be added there too.
+
 ## `review`: pull requests
 
 The review works out the project type and what the PR does, then runs only the areas
@@ -233,7 +256,7 @@ already there, which no PR review reports:
 
 Each area has a `checklist.md`, which the `review` skill reads too, so a PR and an
 audit are judged by the same list.
-Dependabot PRs are reviewed by the `dependency-review` plugin instead. It, `repo-setup`
+`repo-setup`
 (the review workflow and CI templates) and `maintenance` (`test-gaps`, `docs-check`, which
 the audit uses when they are on) are in
 [mtblck/claude-marketplace](https://github.com/mtblck/claude-marketplace).

@@ -50,7 +50,7 @@ map, the relevant sections of `checklist.md`, and the files in its area:
 5. CI, GitHub workflows, package publishing and dependencies. Run `npm audit --package-lock-only
    --omit=dev` (and once without `--omit=dev`) per lockfile; it reads the lockfile and
    executes nothing. Report advisories with whether the package ships (see the
-   `dependency-review` plugin's reachability rules), not raw counts.
+   `dependabot` skill's reachability rules), not raw counts.
 
 Each returns findings as: `file:line`, what an attacker does (who they are, the
 request or input, the result), the evidence, the fix, and a severity.

@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.4.0] - 2026-12-30
+
+### Added
+
+- `dependabot`: the Dependabot PR review, moved here from the `dependency-review` plugin in
+  mtblck/claude-marketplace (its version 1.0.0) with no change to what it checks. It lists
+  what the diff really changes, classifies each advisory as exploitable, reachable with an
+  unmet precondition, not reachable or undetermined with `file:line` evidence, vets every
+  introduced version (npm, Cargo, PyPI, GitHub Actions) and posts one verdict comment. It
+  never installs or runs the packages it vets. The command is now `/proofmark:dependabot`;
+  the comment marker is unchanged, so open Dependabot PRs keep their earlier comment.
+
 ## [3.3.0] - 2026-12-28
 
 ### Added
