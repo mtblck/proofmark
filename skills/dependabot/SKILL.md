@@ -32,6 +32,13 @@ Arguments: a PR reference (`owner/repo/pull/N`, a URL, or a number) and an optio
   the command, so another order is refused. Keep every path inside `/tmp/depreview/`
   (no `..`). Tests and builds
   are CI's job; you read CI's result (step 4).
+- **One plain command per call.** In CI a guard checks every command before it runs and
+  refuses anything it can't read plainly: pipes into other programs (`| head`, `| grep`),
+  redirections other than `2>/dev/null`, heredocs, `$` and backticks, unquoted globs,
+  `~` and backslashes, and option spellings other than the ones shown here (for `gh api`:
+  `-X <METHOD>`, `-f`, `-F`, `-H`, `--jq <program>`, `--paginate`, each written apart).
+  Filter with `--jq` or `jq`, quote arguments with single quotes, and write files with
+  the Write tool.
 - **Read-only on GitHub.** Every `gh api` call is a GET, except the one comment in
   step 6 with `--comment` (POST, or PATCH of your earlier comment). With `--out`, every
   call is a GET.
@@ -158,7 +165,8 @@ and only read it.
 - Code diff: `npm diff --ignore-scripts --diff=<pkg>@<old> --diff=<pkg>@<new>
   --diff-name-only` first, then the full diff of what matters (or `npm pack
   --ignore-scripts --pack-destination /tmp/depreview/<pkg>-<v> <pkg>@<v>` both, after
-  `mkdir -p /tmp/depreview/<pkg>-<v>`, and `diff -r`).
+  `mkdir -p /tmp/depreview/<pkg>-<v>`, and `diff -r --no-dereference
+  /tmp/depreview/<pkg>-<old> /tmp/depreview/<pkg>-<new>`).
 - Lockfile hygiene: every changed `resolved` is on `https://registry.npmjs.org/` and has
   an `integrity` hash; nothing changes beyond the bumped packages and what they require.
 
@@ -169,7 +177,8 @@ and only read it.
 - Code diff: `curl -sSfL https://static.crates.io/crates/<name>/<name>-<ver>.crate -o
   /tmp/depreview/<name>-<ver>.crate -A mtblck-proofmark` for both versions,
   `mkdir -p /tmp/depreview/<name>-<ver>` and `tar -xzf /tmp/depreview/<name>-<ver>.crate
-  -C /tmp/depreview/<name>-<ver>` each into its own directory, `diff -r`. A new or changed `build.rs` or
+  -C /tmp/depreview/<name>-<ver>` each into its own directory, then `diff -r
+  --no-dereference` of the two directories. A new or changed `build.rs` or
   proc-macro is Cargo's install script: red flag unless the changelog explains it.
 - Lockfile hygiene: `source = "registry+https://github.com/rust-lang/crates.io-index"`
   and a `checksum` on every changed entry.
@@ -184,7 +193,8 @@ and only read it.
   `url` in the JSON with `curl -sSfL https://files.pythonhosted.org/... -o
   /tmp/depreview/<file>`, `unzip -q /tmp/depreview/<file> -d /tmp/depreview/<dir>` (or
   `mkdir -p /tmp/depreview/<dir>` and `tar -xzf /tmp/depreview/<file> -C
-  /tmp/depreview/<dir>`) each, `diff -r`. Python-specific: new `.pth` files (they
+  /tmp/depreview/<dir>`) each, then `diff -r --no-dereference` of the two directories.
+  Python-specific: new `.pth` files (they
   run at interpreter start), `setup.py` / build-backend changes, code that runs at
   import time in `__init__.py`.
 - Lockfile hygiene: a lockfile's changed sources are `https://pypi.org/simple` with
@@ -232,9 +242,10 @@ Exactly one:
 
 Always print the full review. With `--out`, write the comment below, and nothing else,
 to `/tmp/depreview/comment.md` with the Write tool, and post nothing: the workflow posts
-it, or updates its earlier comment. With `--comment`, post it as one comment, or PATCH
-your earlier one (`gh api -X PATCH repos/<owner>/<repo>/issues/comments/<id> -F body=@- <<'EOF'`),
-else `gh api repos/<owner>/<repo>/issues/<n>/comments -F body=@- <<'EOF'`:
+it, or updates its earlier comment. With `--comment`, write it to the same file the same
+way, then post it as one comment, or PATCH your earlier one
+(`gh api -X PATCH repos/<owner>/<repo>/issues/comments/<id> -F body=@/tmp/depreview/comment.md`),
+else `gh api repos/<owner>/<repo>/issues/<n>/comments -F body=@/tmp/depreview/comment.md`:
 
 ```markdown
 ## Dependency review (automated, <YYYY-MM-DD>)

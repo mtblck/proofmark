@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.5.1] - 2026-12-31
+
+### Changed
+
+- `review` and `dependabot`: their commands now match the tool guard the repo-setup
+  workflows run Claude under (`ci-bash-guard.py`), which takes only plain commands and
+  listed option spellings. `dependabot` compares unpacked packages with
+  `diff -r --no-dereference`, and both skills write the comment with the Write tool
+  (`/tmp/proofmark/summary.md`, `/tmp/depreview/comment.md`) and post it with
+  `-F body=@<that file>` instead of a heredoc. Both say what the guard refuses, so a
+  run doesn't spend turns on pipes, redirections or other option forms.
+
 ## [3.5.0] - 2026-12-30
 
 ### Added
