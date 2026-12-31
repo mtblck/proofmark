@@ -12,7 +12,7 @@ const WAYS = [
   {
     key: 'ci',
     name: 'On every pull request',
-    text: 'The Claude GitHub Action runs the review when a PR opens or changes. The review workflow template in the mtblck marketplace’s repo-setup plugin skips PRs from forks, and the review only ever writes its own comments.',
+    text: 'The Claude GitHub Action can run the review when a PR opens or changes, with a workflow step like this one. Run that way, the review only ever writes its own comments.',
     cmd: ACTION,
   },
   {
