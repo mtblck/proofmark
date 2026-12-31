@@ -42,8 +42,9 @@ this to the repo's `.claude/settings.json`:
 ```
 
 It's also in [mtblck/claude-marketplace](https://github.com/mtblck/claude-marketplace)
-as `proofmark@mtblck`, which is how Matt's repos and their review workflow load it.
-In the [Claude GitHub Action](https://github.com/anthropics/claude-code-action):
+as `proofmark@mtblck`, which is how Matt's repos load it. Matt's repos run the review
+locally before a PR is marked ready; to run it in the
+[Claude GitHub Action](https://github.com/anthropics/claude-code-action) instead:
 
 ```yaml
       - uses: anthropics/claude-code-action@v1
@@ -53,9 +54,6 @@ In the [Claude GitHub Action](https://github.com/anthropics/claude-code-action):
           plugins: proofmark@mtblck
           prompt: "/proofmark:review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}"
 ```
-
-The full workflow is the `claude-review.yml` template in that marketplace's
-`repo-setup` plugin.
 
 ## `review`: pull requests
 
@@ -150,12 +148,12 @@ project type.
 
 ### Running it
 
-When CI uploads a coverage report (the `ci.yml` template in `repo-setup`), the
-review workflow passes it with `--coverage <dir>` and the tests area reports new
+Given a directory of CI coverage reports with `--coverage <dir>` (written by the
+`ci.yml` template in `repo-setup`), the tests area reports new
 functions and branches that no test runs, each still verified against the tests.
 
 - Locally: `/proofmark:review 42` (prints only) or `/proofmark:review --comment owner/repo/pull/42`.
-- In CI: the `claude-review.yml` template in the `repo-setup` plugin (see Install).
+- In CI: the Claude GitHub Action step under Install.
 - Before a session readies its own PR: automatic, see below.
 
 ### The ready-for-review hook
