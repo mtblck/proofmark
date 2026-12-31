@@ -33,10 +33,11 @@ Arguments: a PR reference (`owner/repo/pull/N`, a URL, or a number) and an optio
   (no `..`). Tests and builds
   are CI's job; you read CI's result (step 4).
 - **One plain command per call.** In CI a guard checks every command before it runs and
-  refuses anything it can't read plainly: pipes into other programs (`| head`, `| grep`),
-  redirections other than `2>/dev/null`, heredocs, `$` and backticks, unquoted globs,
-  `~` and backslashes, and option spellings other than the ones shown here (for `gh api`:
-  `-X <METHOD>`, `-f`, `-F`, `-H`, `--jq <program>`, `--paginate`, each written apart).
+  refuses anything it can't read plainly, such as pipes into other programs (`| head`,
+  `| grep`), redirections other than to `/dev/null`, heredocs, `$` and backticks, and
+  unquoted globs, `~`, `#` and backslashes. Keep to the option spellings shown here (for
+  `gh api`: `-X <METHOD>`, `-f`, `-F`, `-H`, `--jq <program>`, `--paginate`, each written
+  apart).
   Filter with `--jq` or `jq`, quote arguments with single quotes, and write files with
   the Write tool.
 - **Read-only on GitHub.** Every `gh api` call is a GET, except the one comment in
@@ -243,7 +244,7 @@ Exactly one:
 Always print the full review. With `--out`, write the comment below, and nothing else,
 to `/tmp/depreview/comment.md` with the Write tool, and post nothing: the workflow posts
 it, or updates its earlier comment. With `--comment`, write it to the same file the same
-way, then post it as one comment, or PATCH your earlier one
+way (Read it first if it is already there from an earlier run), then post it as one comment, or PATCH your earlier one
 (`gh api -X PATCH repos/<owner>/<repo>/issues/comments/<id> -F body=@/tmp/depreview/comment.md`),
 else `gh api repos/<owner>/<repo>/issues/<n>/comments -F body=@/tmp/depreview/comment.md`:
 

@@ -31,10 +31,10 @@ Rules for you and every subagent you start:
   step 7.
 - Tools work; don't make exploratory or test calls. Each call should have a purpose.
 - One plain command per call. In CI a guard checks every command before it runs and
-  refuses anything it can't read plainly: pipes into other programs (`| head`, `| grep`),
-  redirections other than `2>/dev/null`, heredocs, `$` and backticks, unquoted globs, `~`
-  and backslashes, and `gh api` options other than `-X <METHOD>`, `-f`, `-F`, `-H`,
-  `--jq <program>` and `--paginate`, each written apart. Filter with `--jq`, quote
+  refuses anything it can't read plainly, such as pipes into other programs (`| head`,
+  `| grep`), redirections other than to `/dev/null`, heredocs, `$` and backticks, and
+  unquoted globs, `~`, `#` and backslashes. For `gh api`, keep to `-X <METHOD>`, `-f`,
+  `-F`, `-H`, `--jq <program>` and `--paginate`, each written apart. Filter with `--jq`, quote
   arguments with single quotes, and read files with Read, Grep and Glob.
 
 ## 1. Load the PR
@@ -288,7 +288,8 @@ and the fix). Without `--comment`, stop here.
    `gh api --paginate repos/<owner>/<repo>/pulls/<n>/comments` (match by path, line and
    body) for the summary's links.
 3. One summary comment, in the shape in `summary-template.md`, written with the Write
-   tool to `/tmp/proofmark/summary.md` (in CI, the only file you may write). When
+   tool to `/tmp/proofmark/summary.md` (in CI, the only file you may write; Read it first
+   if it is already there from an earlier run). When
    there is an earlier summary (step 1), the new one covers the whole PR, not just this
    run: carry over all of its sections (findings of every severity, pre-existing bugs,
    Fixed since, Dismissed, Considered and dropped, and every What was checked line,
